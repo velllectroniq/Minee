@@ -1,0 +1,11 @@
+Pattern("div", {id="div1", class=["div1", "div2"]}, [
+	Pattern("p", {id="p1", hidden=true}, 
+		"hello"
+	)
+])
+
+renders as:
+
+<div id="div1" class="div1 div2">
+    <p id="p1" hidden>hello</p>
+</div>

@@ -1,0 +1,111 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg"
+    width="512" height="128" viewBox="0 28 512 128">
+    <style>
+        svg {
+            --background: #000000;
+            --border: #808080;
+            --dark: #505050;
+            --blackSelect: #303030;
+            --hover: #c0c0c0;
+            --text: #f0f0f0;
+
+            --accentLight: #e6af6a;
+            --accent: #cd9957;
+            --accentDark: #9c6d32;
+            --warning: #af0f0f;
+            --trans: #80808080;
+
+            --wood: #3c2a17;
+
+            margin: 0;
+
+            paint-order: stroke;
+        }
+
+        .bareMetal {
+            fill: var(--border);
+        }
+
+        .handle {
+            fill: var(--wood);
+        }
+
+        .accent {
+            fill: var(--accent);
+        }
+
+        .accentDark {
+            fill: var(--accentDark);
+        }
+
+        .accentLight {
+            fill: var(--accentLight);
+        }
+
+        text {
+            fill: var(--accentDark);
+            font-family: Arial, Helvetica, sans-serif;
+            text-anchor: middle;
+            font-size: 6px;
+            font-weight: 600;
+        }
+
+        text.small {
+            text-anchor: start;
+        }
+
+        tspan.s {
+            text-decoration: line-through;
+        }
+    </style>
+
+    <defs>
+        <linearGradient id="backgroundGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+            <stop offset="0%" stop-color="var(--background)"></stop>
+            <stop offset="50%" stop-color="var(--blackSelect)"></stop>
+            <stop offset="100%" stop-color="var(--background)"></stop>
+        </linearGradient>
+    </defs>
+
+    <g id="pedestal">
+        <rect x="40" y="52" width="432" height="80" fill="url(#backgroundGradient)"></rect>
+    </g>
+
+    <g id="theGunItself">
+        <path class="bareMetal"
+            d="M 512 48 V 64 H 200 V 48 H 512
+                M 204 64 L 200 74 L 180 80
+                M 24 60 H 128 V 56 H 24
+                M 216 44 H 240 V 48 H 216"></path>
+        <circle class="bareMetal" cx="216" cy="46" r="4"></circle>
+        <path class="handle"
+            d="M 480 52 V 68 H 232 V 52 H 480
+                M 200 48 L 144 68 L 136 60 H 16 L 0 76 L 16 124
+                L 152 96 L 208 64 L 200 64"></path>
+        <path class="accent"
+            d="M 480 52 H 484 V 68 H 480 V 52
+                M 228 52 H 232 V 68 H 228 V 52"></path>
+    </g>
+
+    <g id="rocketcEmblem" transform="translate(8, 0)">
+        <path class="accent"
+            d="M 16 76 H 32 V 92 H 16 V 76"></path>
+        <path class="accentDark"
+            d="M 16 92 L 32 76 H 16 L 32 92 L 16 84"></path>
+
+        <text x="36" y="80" class="small">rock</text>
+        <text x="36" y="86" class="small">etc.</text>
+    </g>
+
+    <g id="supports">
+        <rect class="accentLight" x="74" y="110" width="4" height="8"></rect>
+        <rect class="accentLight" x="254" y="66" width="4" height="8"></rect>
+        <rect class="accentLight" x="434" y="66" width="4" height="8"></rect>
+    </g>
+
+    <g id="nameplate" transform="translate(208, 102)">
+        <rect class="accentLight" x="0" y="0" width="96" height="16"></rect>
+        <text x="48" y="7">Chekhov's Gun</text>
+        <text x="48" y="13">Collector's Item N<tspan class="s">º</tspan>3265</text>
+    </g>
+</svg>

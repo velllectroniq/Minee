@@ -1,0 +1,211 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="2048" height="128">
+<!-- the image is 128x128 of 16x16 textures, so that all 118 elements fit in one row -->
+<!-- spritesheet of the game's resources, each one is 16px by 16px, there are 128 sprites in a line -->
+<defs>
+
+    <!-- thank you for https://yqnn.github.io/svg-path-editor/ -->
+    <!-- all colors taken from real photographs of real items -->
+
+<!-- generic elements -->
+<!-- <path id="nonmetallic" d="M 0 16 h 16 v -8 l -4 -8 h -6 z"></path> -->
+
+<!-- ore -->
+<path id="e" d="M 0 14 L 14 16 L 16 8 L 12 0 L 2 2 Z"></path>
+<!-- ore, but for E lements.. -->
+<path id="E" d="M 0 14 L 10 16 L 16 12 L 14 4 L 4 0 Z"></path>
+
+<!-- dust -->
+<path id="d" d="M 1 15 L 16 12 L 5 1 Z"></path>
+
+<!-- small (as in, detail) -->
+<path id="s" d="M 14 16 L 4 16 L 10 8 Z"></path>
+
+<!-- gas -->
+<path id="g" d="M 8 15 L 13 6 L 11 2 L 6 1 L 3 6 Z"></path>
+
+<!-- bar -->
+<path id="b" d="M 0 15 H 8 L 16 3 L 16 1 H 8 L 0 13 Z"></path>
+
+<!-- radioactive.. and rod -->
+<path id="r" d="M 3 15 H 5 L 13 3 L 13 1 H 11 L 3 13 Z"></path>
+
+<!-- plate -->
+<path id="p" d="M 0 11 L 4 5 L 16 5 L 12 11 Z"></path>
+
+<!-- liquid -->
+<path id="l" d="M 8 1 L 3 10 L 5 14 L 10 15 L 13 10 Z"></path>
+
+
+
+<!-- boule (for silicon) -->
+<path id="boule" d="M2 15 2 11 8 2 13-0 12 6 6 15Z"></path>
+<!-- wafer -->
+<circle id="wafer" cx="8" cy="8" r="8"></circle>
+
+</defs>
+
+<!--
+the rows are as follows:
+    elements
+    raw element ores (ores and things those elements are gotten from)
+    5 rows for things just from this element (like wires, allotropes etc.)
+-->
+
+<!-- periodic table - elements - first 118 sprites, but only elements for which monoelemental molecules/crystals exist -->
+<g id="elementH"  transform="translate(16, 0)"  ><use href="#g" fill="#eedcf4"></use></g> <!-- 1 - hydrogen -->
+<g id="elementHe" transform="translate(32, 0)"  ><use href="#g" fill="#fcc279"></use></g> <!-- 2 - helium -->
+<g id="elementLi" transform="translate(48, 0)"  ><use href="#b" fill="#636153"></use></g> <!-- 3 - lithium -->
+<g id="elementBe" transform="translate(64, 0)"  ><use href="#E" fill="#7f7e88"></use><use href="#s" fill="#656470"></use></g> <!-- 4 - beryllium -->
+<g id="elementB"  transform="translate(80, 0)"  ><use href="#b" fill="#b7b6b4"></use></g> <!-- 5 - boron -->
+<g id="elementC"  transform="translate(96, 0)"  ><use href="#E" fill="#201f1d"></use><use href="#s" fill="#2e2d2a"></use></g> <!-- 6 - carbon -->
+<g id="elementN"  transform="translate(112, 0)" ><use href="#g" fill="#a9abac"></use></g> <!-- 7 - nitrogen -->
+<g id="elementO"  transform="translate(128, 0)" ><use href="#g" fill="#609fad"></use></g> <!-- 8 - oxygen -->
+<g id="elementF"  transform="translate(144, 0)" ><use href="#g" fill="#ab9459"></use></g> <!-- 9 - fluorine -->
+<g id="elementNe" transform="translate(160, 0)" ><use href="#g" fill="#ff9200"></use></g> <!-- 10 - neon -->
+<g id="elementNa" transform="translate(176, 0)" ><use href="#b" fill="#919490"></use></g> <!-- 11 - sodium -->
+<g id="elementMg" transform="translate(192, 0)" ><use href="#b" fill="#f3e5d6"></use></g> <!-- 12 - magnesium -->
+<g id="elementAl" transform="translate(208, 0)" ><use href="#b" fill="#b0c1dd"></use></g> <!-- 13 - aluminium -->
+<g id="elementSi" transform="translate(224, 0)" ><use href="#E" fill="#9ca1b3"></use><use href="#s" fill="#80859a"></use></g> <!-- 14 - silicon -->
+<g id="elementP"  transform="translate(240, 0)" ><use href="#E" fill="#c9b898"></use><use href="#s" fill="#e9d7b5"></use></g> <!-- 15 - phosphorus -->
+<g id="elementS"  transform="translate(256, 0)" ><use href="#E" fill="#e0d26d"></use><use href="#s" fill="#c0b24b"></use></g> <!-- 16 - sulfur -->
+<g id="elementCl" transform="translate(272, 0)" ><use href="#g" fill="#babfaa"></use></g> <!-- 17 - chlorine -->
+<g id="elementAr" transform="translate(288, 0)" ><use href="#g" fill="#ffbeff"></use></g> <!-- 18 - argon -->
+<g id="elementK"  transform="translate(304, 0)" ><use href="#b" fill="#9a9b9c"></use></g> <!-- 19 - potassium -->
+<g id="elementCa" transform="translate(320, 0)" ><use href="#b" fill="#a5aab6"></use></g> <!-- 20 - calcium -->
+<g id="elementSc" transform="translate(336, 0)" ><use href="#b" fill="#d8d5c1"></use></g> <!-- 21 - scandium -->
+<g id="elementTi" transform="translate(352, 0)" ><use href="#b" fill="#cabba8"></use></g> <!-- 22 - titanium -->
+<g id="elementV"  transform="translate(368, 0)" ><use href="#b" fill="#bfbdbe"></use></g> <!-- 23 - vanadium -->
+<g id="elementCr" transform="translate(384, 0)" ><use href="#b" fill="#efede4"></use></g> <!-- 24 - chromium -->
+<g id="elementMn" transform="translate(400, 0)" ><use href="#b" fill="#686663"></use></g> <!-- 25 - manganese -->
+<g id="elementFe" transform="translate(416, 0)" ><use href="#b" fill="#adabaa"></use></g> <!-- 26 - iron -->
+<g id="elementCo" transform="translate(432, 0)" ><use href="#b" fill="#8e8882"></use></g> <!-- 27 - cobalt -->
+<g id="elementNi" transform="translate(448, 0)" ><use href="#b" fill="#868f7c"></use></g> <!-- 28 - nickel -->
+<g id="elementCu" transform="translate(464, 0)" ><use href="#b" fill="#ce7256"></use></g> <!-- 29 - copper -->
+<g id="elementZn" transform="translate(480, 0)" ><use href="#b" fill="#9e9c9f"></use></g> <!-- 30 - zinc -->
+<g id="elementGa" transform="translate(496, 0)" ><use href="#l" fill="#c2c3bd"></use></g> <!-- 31 - gallium -->
+<g id="elementGe" transform="translate(512, 0)" ><use href="#E" fill="#5e5e5b"></use><use href="#s" fill="#dadbd3"></use></g> <!-- 32 - germanium -->
+<g id="elementAs" transform="translate(528, 0)" ><use href="#E" fill="#cfd0c0"></use><use href="#s" fill="#8a8c80"></use></g> <!-- 33 - arsenic -->
+<g id="elementSe" transform="translate(544, 0)" ><use href="#E" fill="#a83d43"></use><use href="#s" fill="#c46363"></use></g> <!-- 34 - selenium -->
+<g id="elementBr" transform="translate(560, 0)" ><use href="#g" fill="#973300"></use></g> <!-- 35 - bromine -->
+<g id="elementKr" transform="translate(576, 0)" ><use href="#g" fill="#72c3e9"></use></g> <!-- 36 - krypton -->
+<g id="elementBr" transform="translate(592, 0)" ><use href="#l" fill="#6e6864"></use></g> <!-- 37 - rubidium -->
+<g id="elementSr" transform="translate(608, 0)" ><use href="#E" fill="#c4b584"></use><use href="#s" fill="#846b38"></use></g> <!-- 38 - strontium -->
+<g id="elementY"  transform="translate(624, 0)" ><use href="#b" fill="#dcdcd2"></use></g> <!-- 39 - yttrium -->
+<g id="elementY"  transform="translate(640, 0)" ><use href="#b" fill="#807871"></use></g> <!-- 40 - zirconium -->
+<g id="elementNb" transform="translate(656, 0)" ><use href="#b" fill="#8690b9"></use></g> <!-- 41 - niobium -->
+<g id="elementMo" transform="translate(672, 0)" ><use href="#b" fill="#666060"></use></g> <!-- 42 - molybdenum -->
+<g id="elementTc" transform="translate(688, 0)" ><use href="#r" fill="#a9a4a0"></use></g> <!-- 43 - technetium -->
+<g id="elementRu" transform="translate(704, 0)" ><use href="#E" fill="#807b78"></use><use href="#s" fill="#b5b0a4"></use></g> <!-- 44 - ruhtenium -->
+<g id="elementRh" transform="translate(720, 0)" ><use href="#b" fill="#b5afaa"></use></g> <!-- 45 - rhodium -->
+<g id="elementPd" transform="translate(736, 0)" ><use href="#E" fill="#c0bbb9"></use><use href="#s" fill="#9a9093"></use></g> <!-- 46 - palladium -->
+<g id="elementAg" transform="translate(752, 0)" ><use href="#b" fill="#d0cecd"></use></g> <!-- 47 - silver -->
+<g id="elementCd" transform="translate(768, 0)" ><use href="#b" fill="#b5b5b1"></use></g> <!-- 48 - cadmium -->
+<g id="elementIn" transform="translate(784, 0)" ><use href="#b" fill="#91938e"></use></g> <!-- 49 - indium -->
+<g id="elementSn" transform="translate(800, 0)" ><use href="#b" fill="#807f64"></use></g> <!-- 50 - tin -->
+<g id="elementSb" transform="translate(816, 0)" ><use href="#E" fill="#485859"></use><use href="#s" fill="#c5cdd4"></use></g> <!-- 51 - antimony -->
+<g id="elementTe" transform="translate(832, 0)" ><use href="#b" fill="#959490"></use></g> <!-- 52 - tellurium -->
+<g id="elementI"  transform="translate(848, 0)" ><use href="#E" fill="#424043"></use><use href="#s" fill="#554b4d"></use></g> <!-- 53 - iodine -->
+<g id="elementXe" transform="translate(864, 0)" ><use href="#g" fill="#a0adc4"></use></g> <!-- 54 - xenon -->
+<g id="elementCs" transform="translate(880, 0)" ><use href="#l" fill="#585036"></use></g> <!-- 55 - caesium -->
+<g id="elementBa" transform="translate(896, 0)" ><use href="#E" fill="#4a505a"></use><use href="#s" fill="#1a1a1a"></use></g> <!-- 56 - barium -->
+<g id="elementLa" transform="translate(912, 0)" ><use href="#E" fill="#f3f5e0"></use><use href="#s" fill="#c0b8b0"></use></g> <!-- 57 - lanthanum -->
+<g id="elementCe" transform="translate(928, 0)" ><use href="#E" fill="#acaca2"></use><use href="#s" fill="#67594c"></use></g> <!-- 58 - cerium -->
+<g id="elementPr" transform="translate(944, 0)" ><use href="#E" fill="#494a4f"></use><use href="#s" fill="#5a5751"></use></g> <!-- 59 - praseodymium -->
+<g id="elementNd" transform="translate(960, 0)" ><use href="#E" fill="#475256"></use><use href="#s" fill="#96a6b7"></use></g> <!-- 60 - neodymium -->
+<g id="elementPm" transform="translate(976, 0)" ><use href="#E" fill="#a77b9f"></use><use href="#s" fill="#f1a0af"></use></g> <!-- 61 - promethium -->
+<g id="elementSm" transform="translate(992, 0)" ><use href="#E" fill="#7f7768"></use><use href="#s" fill="#d6d2c5"></use></g> <!-- 62 - samarium -->
+<g id="elementEu" transform="translate(1008, 0)"><use href="#E" fill="#e2dfd8"></use><use href="#s" fill="#9e958a"></use></g> <!-- 63 - europium -->
+<g id="elementGd" transform="translate(1024, 0)"><use href="#E" fill="#75806b"></use><use href="#s" fill="#989d84"></use></g> <!-- 64 - gadolinium -->
+<g id="elementTb" transform="translate(1040, 0)"><use href="#E" fill="#b4b6b1"></use><use href="#s" fill="#c7d1cf"></use></g> <!-- 65 - terbium -->
+<!-- 66 - dysprosium -->
+<!-- 67 - holmium -->
+<!-- 68 - Erbium -->
+<!-- 69 - Thulium -->
+<!-- 70 - Ytterbium -->
+<!-- 71 - Lutetium -->
+<!-- 72 - Hafnium -->
+<!-- 73 - Tantalum -->
+<!-- 74 - Tungsten -->
+<!-- 75 - Rhenium -->
+<!-- 76 - Osmium -->
+<!-- 77 - Iridium -->
+<!-- 78 - Platinum -->
+<!-- 79 - Gold -->
+<!-- 80 - Mercury -->
+<!-- 81 - Thallium -->
+<!-- 82 - Lead -->
+<!-- 83 - Bismuth -->
+<!-- 84 - Polonium -->
+<!-- 85 - Astatine -->
+<!-- 86 - Radon -->
+<!-- 87 - Francium -->
+<!-- 88 - Radium -->
+<!-- 89 - Actinium -->
+<!-- 90 - Thorium -->
+<!-- 91 - Proactinium -->
+<!-- 92 - Uranium -->
+<!-- 93 - Neptunium -->
+<!-- 94 - Plutonium -->
+<!-- 95 - Americium -->
+<!-- 96 - Curium -->
+<!-- 97 - Berkelium -->
+<!-- 98 - Californium -->
+<!-- 99 - Einsteinium -->
+<!-- 100 - Fermium -->
+<!-- 101 - Mendelevium -->
+<!-- 102 - Nobelium -->
+<!-- 103 - Lawrencium -->
+<!-- 104 - Rutherfordium -->
+<!-- 105 - Dubnium -->
+<!-- 106 - Seaborgium -->
+<!-- 107 - Bohrium -->
+<!-- 108 - Hassium -->
+<!-- 109 - Meitnerium -->
+<!-- 110 - Darmastadtium -->
+<!-- 111 - Reontgenium -->
+<!-- 112 - Copernicium -->
+<!-- 113 - Nihonium -->
+<!-- 114 - Flerovium -->
+<!-- 115 - Moscovium -->
+<!-- 116 - Livermorium -->
+<!-- 117 - Tennesine -->
+<!-- 118 - Oganesson -->
+
+
+<!-- common materials, like sands, rocks, and liquids found on the surface under it -->
+
+<g id="oreC"  transform="translate(96, 16)" ><use href="#e" fill="#201f1d"></use></g> <!-- coal -->
+<g id="oreSi" transform="translate(224, 16)"><use href="#d" fill="#c39a7d"></use><use href="#s" fill="#b0734d"></use></g> <!-- silica sand -->
+<g id="oreO"  transform="translate(128, 16)"><use href="#l" fill="#63b0bd"></use></g> <!-- water -->
+<g id="oreFe" transform="translate(416, 16)"><use href="#e" fill="#949a9d"></use><use href="#s" fill="#868280"></use></g> <!-- hematite - iron ore -->
+<g id="oreCu" transform="translate(464, 16)"><use href="#e" fill="#148261"></use><use href="#s" fill="#1e3b38"></use></g> <!-- malachite - copper ore -->
+
+
+<!-- moree compicated materials, used in manufacturing and complicated processes -->
+<g transform="translate(96, 32)" ><use href="#b" fill="#201f1d"></use></g> <!-- graphene -->
+<g transform="translate(96, 48)" ><use href="#e" fill="#bba9a2"></use><use href="#s" fill="#917e7c"></use></g> <!-- coal coke -->
+
+<g transform="translate(128, 32)"><use href="#l" fill="#c1c5dd"></use></g> <!-- seawater -->
+<g transform="translate(128, 48)"><use href="#l" fill="#485c7d"></use></g> <!-- undistilled water -->
+<g transform="translate(128, 64)"><use href="#g" fill="#c7c9cf"></use></g> <!-- steam -->
+
+<g transform="translate(176, 16)"><use href="#d" fill="#b9aea6"></use><use href="#s" fill="#736861"></use></g> <!-- sodium hydroxide -->
+
+<g transform="translate(224, 32)"><use href="#e" fill="#c39a7d"></use><use href="#s" fill="#b0734d"></use></g> <!-- silica sandstone -->
+<g transform="translate(224, 48)"><use href="#e" fill="#4d5459"></use><use href="#s" fill="#75797f"></use></g> <!-- policrystalline silicon -->
+<g transform="translate(224, 64)"><use href="#boule" fill="#9e8e93"></use></g> <!-- silicon monocrystal boule -->
+<g transform="translate(224, 80)"><use href="#wafer" fill="#9ca1b3"></use></g> <!-- silicon monocrystal wafer -->
+
+<g transform="translate(272, 16)"><use href="#l" fill="#bf7043"></use></g> <!-- brine -->
+<g transform="translate(272, 32)"><use href="#g" fill="#a5a8b1"></use></g> <!-- hydrogen chloride -->
+
+<g transform="translate(416, 32)"><use href="#e" fill="#546078"></use><use href="#s" fill="#31383a"></use></g> <!-- ferrosilicon -->
+
+
+
+<g transform="translate(0, 16)"><use href="#l" fill="#e3e3e3"></use></g> <!-- undisclosed liquid -->
+<g transform="translate(0, 32)"><use href="#g" fill="#e3e3e3"></use></g> <!-- undisclosed gas -->
+<g transform="translate(0, 48)"><use href="#d" fill="#e3e3e3"></use><use href="#s" fill="#d3d3d3"></use></g> <!-- undisclosed dust -->
+
+
+</svg>

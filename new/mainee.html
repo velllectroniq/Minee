@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minee</title>
+
+    <link type="image/x-icon" rel="icon"       href="img/fav.svg">
+    <link type="text/css"     rel="stylesheet" href="stylee.css">
+
+
+
+    <script defer src="js/rand.js"></script>
+    
+    <script defer src="js/pos.js"></script>
+    <script defer src="js/tabs.js"></script>
+
+    <script defer src="js/messages.js"></script>
+
+    <script defer src="js/r&r&r.js"></script>
+    <script defer src="js/brush&drills.js"></script>
+    
+    <script defer src="js/mainee.js"></script>
+    <script defer src="js/time.js"></script>
+    <script defer src="js/stats.js"></script>
+
+    <!-- data of the game, probably after a thorouthght refactoring -->
+    <!-- <script defer src="js/data/RESEARCH.js"></script> -->
+</head>
+<body>
+
+
+
+
+<defs id="allTemplates">
+<!-- ^ huh, you can just.. use other tags? -->
+
+<template id="listCheckboxTemplate">
+    <label class="list selective"><input type="checkbox"> <span></span><span class="small"></span></label>
+</template>
+
+<template id="drillTemplate">
+    <div class="drill flex">
+        <p class="small">Drill level <span class="level">0</span></p>
+        <progress class="paddedSides"></progress>
+        <p class="small">
+            <span class="status small">Idle</span><br>
+            <span class="deep">0</span>m deep<br>
+            <span class="actions">0</span> actions
+        </p>
+    </div>
+</template>
+<template id="listItemTemplate">
+    <p class="selective list">
+        <img src="./img/spritesheet_resources.svg" class="smallImg" width="16" height="16">
+        <span></span><span class="small"></span>
+        <a></a>
+    </p>
+</template>
+<template id="resourceDepositTemplate">
+    <p class="small selective list">
+        <img src="./img/spritesheet_resources.svg" class="smallImg" width="16" height="16">
+        <a></a> (<span></span>% pure)
+    </p>
+</template>
+<template id="enemyTemplate">
+    <p class="small selective list">
+        <a></a> with <span class="healthNow"></span>/<span class="healthMax"></span> (<span class="healthPer"></span>%) health
+    </p>
+</template>
+<!-- abstract - represents a _possible_ deposit in the biome -->
+<template id="resourceBiomeDepositTemplate">
+    <p class="small selective list">
+        <img src="./img/spritesheet_resources.svg" class="smallImg" width="16" height="16">
+        <a></a><br>
+        Purity: <span class="purity"></span>%, Size: <span class="size"></span>km<br>
+        Center purity increase: <span class="centerPurity"></span>%
+    </p>
+</template>
+<template id="shelfItemTemplate">
+    <div class="selective list itemDiv" id="Item_Example" hidden>
+        <img alt="" class="itemImg" data-to-show="">
+    </div>
+</template>
+<template id="roomTemplate">
+    <details id="Room_Example" open>
+        <summary></summary>
+        <hr class="soft">
+        <div id="RoomQueue_Example" hidden>
+            <details open>
+                <summary>Queue <span class="small">(</span><span id="queueLengthTemplate"></span><span class="small">/</span><span id="maxQueueLengthTemplate"></span><span class="small">)</span></summary>
+                <hr class="soft">
+                <div id="RoomQueueList_Example" class="roomQueue"></div>
+            </details>
+            <hr class="soft">
+        </div>
+        <div id="RoomRecipes_Example" class="roomRecipes"></div>
+    </details>
+    <hr>
+</template>
+<template id="recipeTemplate">
+    <div class="selective listNoP flexRow">
+        <div class="mediumImgDiv">
+            <img src="./img/spritesheet_resources.svg" class="mediumImg" width="16" height="16">
+        </div>
+        <p>
+            <a></a><br><span class="small">Produces</span> <span class="amount"></span> <span class="small more">in</span> <span class="time"></span>
+        </p>
+    </div>
+</template>
+<template id="colonyRequirement">
+    <p class="selective list" title="Click to Provide the Resources to the Colony">
+        <span class="small">The Colony needs</span> <span class="amount"></span><span class="small unit"></span> <span class="underline">Coal</span><br>
+        <span class="small">[Provides</span> <span class="reward">10</span> <span class="small">Colony Trust]</span>
+    </p>
+</template>
+<template id="recipeQueueTemplate">
+    <div class="selective listNoP flex">
+        <p class="small">
+            <a></a><br>
+            Time left: <span class="time"></span>/<span class="timeMax"></span> (<span class="percent"></span>%)<br>
+            Uses <span class="powerUsage"></span>
+        </p>
+        <progress id="roomQueueQueueProgress_Example"></progress>
+    </div>
+</template>
+<template id="researchNodeTemplate">
+    <div class="researchNode selective" tabindex="0">
+        <img class="researchImg" src="./img/spritesheet_research.svg" alt="">
+        <p class="researchLvl"></p>
+    </div>
+</template>
+<template id="researchNodeQueueTemplate">
+    <div id="researchQueue_Example" class="selective listNoP flex">
+        <p class="small">
+            Researching <a></a> level <span class="level"></span>/<span class="levelMax"></span><br>
+            Time left: <span class="time"></span>/<span class="timeMax"></span> (<span class="percent"></span>%)<br>
+            Uses <span class="powerUsage"></span>
+        </p>
+        <progress id="researchQueueProgress_Example"></progress>
+    </div>
+</template>
+
+<template id="researchRequirementResearchTemplate">
+    <p class="selective list small">Link from <a></a> at level <span class="level"></span></p>
+</template>
+<template id="researchRequirementRecipeTemplate">
+    <p class="selective list small"><a></a> in the <span class="room"></span></p>
+</template>
+
+<template id="researchEffectResearchTemplate">
+    <p class="selective list small">Links to <a></a></p>
+</template>
+<template id="researchEffectRecipeTemplate">
+    <p class="selective list small">Unlocks <a></a> in the <span class="room"></span></p>
+</template>
+<template id="researchEffectValueTemplate">
+    <p class="selective list small"><span class="small"></span>: <span class="amount"></span></p>
+</template>
+
+<template id="researchCumulativeTemplate">
+    <p class="selective list small">
+        <span class="small"></span> <span class="amount"></span><span class="unit0 small"></span><span class="amountMax small" hidden>/<span class="amountMaxAmount"></span><span class="unit1 small"></span></span> <span class="increase small"></span>
+    </p>
+</template>
+
+</defs>
+
+
+
+<div id="dialogs">
+    <dialog id="dialogMainMenu">
+        <h2 id="dialogMainMenuTitle">Menu</h2>
+        <p class="small">The Minee has been set into stationary mode, halting all processes, and letting you rest. Finally.</p>
+        <hr>
+        <details open>
+            <summary>Options</summary>
+            <hr class="soft">
+            <div class="flexRow">
+                <div class="flexGrow">
+                    <p>Main</p>
+                    <hr class="soft">
+                    <div id="optionsMain" class="padded flex"></div>
+                </div>
+                <hr class="soft horizontal">
+                <div class="flex flexGrow">
+                    <p>Debug/Cheats</p>
+                    <hr class="soft">
+                    <div id="optionsDebug" class="padded flex"></div>
+                </div>
+            </div>
+        </details>
+        <hr>
+        <details>
+            <summary>Statistics</summary>
+            <hr class="soft">
+            <div id="statistics" class="padded flexRow"></div>
+        </details>
+        <hr>
+        <details>
+            <summary>Information</summary>
+            <hr class="soft">
+            <p class="small">
+                The Game was tested on the <span>Google Chrome Browser</span>, and it is recommended to play it there as well, as some CSS styling might not work as expected (or at all).
+            </p>
+            <p class="small">
+                The Game you are playing is set in the fictional universe called the <span>Ωmniverse</span>.
+            </p>
+            <p>
+                This game was made by <a href="https://github.com/velllectroniq">XaVery and JeFF</a>. Thank you for playing!
+            </p>
+        </details>
+        <hr>
+        <p class="center"><q id="mainMenuMessage" class="small"></q></p>
+    </dialog>
+
+    <dialog id="dialogDocumentation">
+        <!-- <iframe id="documentation" src="./documentation.html" frameborder="0" allow="fullscreen"></iframe> -->
+    </dialog>
+
+    <dialog id="dialogItems">
+        <h2 id="dialogItemsTitle"></h2>
+        <p></p>
+        <hr class="soft">
+        <img class="itemBigImg">
+        <hr class="soft">
+        <p class="small">Awarded for: <span class="reason"></span></p>
+    </dialog>
+
+    <dialog id="dialogConnection">
+        <h2 id="dialogConnectionTitle">Manage the next Orbital Connection</h2>
+        <p class="small">Express your opinion about the next Orbital Connection</p>
+        <hr class="soft">
+        <p class="small">
+            Link to a Railgun Conveyor #<span id="connectionConveyorID">r6g</span> (alias: <span id="connectionConveyorAlias">Nativity</span>), operated by <span id="connectionOperator">Joheses MacFie</span> (alias: <span id="connectionOperatorAlias">Sky Jesus</span>)
+        </p>
+        <hr>
+        <div class="flexRow">
+            <div class="flexGrow flex">
+                <p class="small">
+                    Accepting the connection will show the Colony that you are worth your value.<br>
+                    A high devotion to the Colony can grant unique rewards, which might be difficult to obtain otherwise.
+                </p>
+                <div class="flexBottom">
+                    <hr>
+                    <button class="bigButton" id="connectionButtonAccept" title="Accept the current Connection">Accept the Connection</button>
+                </div>
+            </div>
+            <hr>
+            <div class="flexGrow flex">
+                <p class="small">
+                    Denying the connection is your Right, and there is no obligation of connecting. Doing so will provide no benefits, but do no harm.
+                </p>
+                <div class="flexBottom">
+                    <hr>
+                    <button class="bigButton" id="connectionButtonDeny" title="Deny the current Connection. It will still be possible to accept any future Connections">Deny the Connection</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="dialogConversation">
+        <div id="dialogConversationGrid" class="flexGap">
+            <div class="dialogMockup">
+                <h2 id="dialogConversationTitle">Connection with the Orbital Railgun Conveyor</h2>
+                <details open name="conversationTabs">
+                    <summary>Colony Resource Demands</summary>
+                    <hr class="soft">
+                    <div class="flex">
+                        <div class="flexRow">
+                            <p class="small" title="Each level provides bonuses to the Minee">
+                                Level <span id="colonyLevelAmount">0</span>: <span id="colonyLevelName" class="small">Novice</span>
+                            </p>
+                            <p class="end flexGrow small">
+                                <span id="colonyLevelXP">0</span>/<span id="colonyLevelMaxXP">1</span> Trust
+                            </p>
+                        </div>
+                        <progress id="colonyLevel" class="paddedSides"></progress>
+                    </div>
+                    <div id="colonyResourceRequirements" class="flex roomRecipes"></div>
+                </details>
+                <hr>
+                <details name="conversationTabs">
+                    <summary>ORC Operator</summary>
+                    <hr class="soft">
+                    <div class="flexRow">
+                        <img id="dialogConversationPerson" class="padded">
+                        <div class="flexGrow">
+                            <p class="small">
+                                <span id="dialogConversationName"></span> (<span id="dialogConversationNameAlias" class="small"></span>)<br>
+                                Operating the #<span id="dialogConversationConveyor"></span> (<span id="dialogConversationConveyorAlias" class="small"></span>)
+                            </p>
+                            <p id="dialogConversationDesc"></p>
+                        </div>
+                    </div>
+                </details>
+                <hr>
+                <p class="center" title="The Colony Wants You to hear this Message"><q id="dialogConversationColonyMessage" class="small"></q></p>
+            </div>
+            <!-- the conversation box -->
+            <div id="dialogConversationBox">
+                <div id="dialogConversationConversation"></div>
+                <div id="dialogConversationButtons" class="flex flexGap borderedIn bordered"></div>
+            </div>
+        </div>
+    </dialog>
+</div>
+
+
+<time id="dateTime">
+    <button id="dateTimeButton" title="Time / Calendar [']">
+        <span id="pause" class="small"></span><span class="small" id="timeMajor"></span><br>
+        <span id="timeMinor"></span>
+    </button>
+</time>
+
+<header>
+    <h1>Minee Z72</h1>
+</header>
+<nav id="navbar" class="allHigh flex">
+    <div id="tabButtons"></div>
+    <div class="flexBottom">
+        <hr><button id="dialogButtonDocumentation" class="tabButton" title="Documentation / Manual [0]">D</button>
+        <hr><button id="dialogButtonMenu" class="tabButton" title="Pause / Menu [`]">≡</button>
+    </div>
+</nav>
+
+<div id="sidebar">
+    <section id="emptySide"></section>
+    <section hidden id="timekeeping">
+        <h2>Timekeeping</h2>
+        <p class="small">
+            Current time: E<span id="timeDetailed">52432215361</span>s<br>
+            (Synced with the group's Timekeeper Station via SkyFishNet)
+        </p>
+        <p class="small">Time since Minee startup: <span id="timeTotal">0</span>min</p>
+        <hr class="soft">
+        <p class="small">Orbital Connection timer: <span id="connectionTime">12480</span>min</p>
+        <hr>
+        <div class="flex">
+            <button id="connectionButton" class="bigButton" disabled></button>
+            <hr>
+        </div>
+    </section>
+    <section hidden id="brushing">
+        <h2>Brushing</h2>
+        <details open>
+            <summary>Resource Intake Sources</summary>
+            <hr class="soft">
+            <div id="resourceIntakes" class="padded flex">
+                <label class="list selective">
+                    <input type="checkbox" id="drillsIntake" readonly disabled> <span>Drills</span> <span class="small">(Drills will not work while the Minee moves)</span>
+                </label>
+                <label class="list selective">
+                    <input type="checkbox" id="brushIntake" readonly disabled> <span>Brush</span> <span class="small">(Brushes will not work while the Minee is stabilized)</span>
+                </label>
+                <label class="list selective">
+                    <input type="checkbox" id="atmosphericIntake"> <span>Atmospheric Intake</span>
+                </label>
+                <label class="list selective">
+                    <input type="checkbox" id="waterPumpIntake"> <span>Water Pump</span>
+                </label>
+            </div>
+        </details>
+        <hr>
+        <details open>
+            <summary>Resource Deposits under the Minee</summary>
+            <hr class="soft">
+            <div id="resourceDeposits"></div>
+        </details>
+        <hr>
+    </section>
+    <section hidden id="storage" class="allHigh">
+        <div class="flex allHigh">
+            <h2>Storage</h2>
+            <div id="storageList" class="flexGrow"></div>
+            <div id="storageOptions" hidden>
+                <hr>
+                <details open>
+                    <summary>Recipes</summary>
+                    <hr class="soft">
+                    <div class="padded flex listCounter">
+                        <label class="list selective"><input type="radio" name="recipeOption" value="all" checked> <span>Show all</span></label>
+                        <label class="list selective"><input type="radio" name="recipeOption" value="craftable"> <span>Show only currently craftable</span></label>
+                        <label class="list selective"><input type="radio" name="recipeOption" value="craftableFromSeen" disabled> <span>Show only craftable from searched resources</span></label>
+                    </div>
+                </details>
+            </div>
+            <hr>
+            <div class="flexRow">
+                <input type="text" id="storageTextInput" class="flexGrow" placeholder="Search in storage">
+                <hr>
+                <button id="storageOptionsToggle" title="Additional Search Options">+</button>
+            </div>
+        </div>
+    </section>
+    <section id="position" class="allHigh" hidden>
+        <div class="flex allHigh">
+            <h2>Position</h2>
+            <div>
+                <!-- position displayed in degrees from the (0,0) (center of the equator, like on earth), we set that 1° ~= 235997.320472 meters (since the planet has 84,959,035.37 meters in circumference),which means that 1 zone is ~1.084° -->
+                <p class="small">
+                    Position: <span id="positionX">0</span>°<span id="positionXletter" class="small">E</span>, <span id="positionY">0</span>°<span id="positionYletter" class="small">N</span><br>
+                    Zone: <span id="positionZone">0-0</span>, Tile #<span id="positionTile">0</span><br>
+                    Zone Biome: <a id="positionBiome"></a>
+                </p>
+            </div>
+            <hr>
+            <details open>
+                <summary>Tracks</summary>
+                <hr class="soft">
+                <div class="column2 padded">
+                    <div class="flexRow flexGrow flexEnd">
+                        <div class="flex end">
+                            <label for="track0Control" class="small">Left<br>Track</label>
+                            <p class="flexBottom small">
+                                Speed:<br>
+                                <span id="track0Value"></span>/<br>
+                                <span id="track0WantedValue"></span>m/min
+                            </p>
+                            <p class="small">
+                                <span id="track0Percent"></span>% of max<br>
+                                Uses <span id="tracks0Energy">0</span>W/min
+                            </p>
+                        </div>
+                        <input id="track0Control" class="verticalRange" type="range" min="0" max="100" value="0" step="1" title="Change the Minee's left track's speed">
+                    </div>
+                    <div class="flexRow flexGrow">
+                        <input id="track1Control" class="verticalRange" type="range" min="0" max="100" value="0" step="1" title="Change the Minee's right track's speed">
+                        <div class="flex">
+                            <label for="track1Control" class="small">Right<br>Track</label>
+                            <p class="flexBottom small">
+                                Speed:<br>
+                                <span id="track1Value"></span>/<br><span id="track1WantedValue"></span>m/min
+                            </p>
+                            <p class="small">
+                                <span id="track1Percent"></span>% of max<br>
+                                Uses <span id="tracks1Energy">0</span>W/min
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            <hr class="soft">
+            <p class="small">
+                Moving at <span id="tracksMovingSpeed">0</span>m/min (Slowdown: <span id="tracksSlowdown"></span>%)<br>
+                Turning at <span id="tracksTurningAngle">0</span>°/min
+            </p>
+            <div class="flex">
+                <hr>
+                <button id="trackControl" class="bigButton"></button>
+                <hr>
+            </div>
+            <div id="weaponsList" class="flexGrow">
+                <p class="list selective small">
+                    <a>Gun</a><br>
+                    Shoots <span>Lead Bullets</span>
+                </p>
+                <p class="list selective small">
+                    <a>Railgun</a><br>
+                    Shoots <span>Lead Train Tracks</span>
+                </p>
+                <p class="list selective small">
+                    <a>Plasma Gun</a><br>
+                    Shoots <span>Ionized Lead Bullets</span>
+                </p>
+            </div>
+        </div>
+    </section>
+    <section hidden id="power">
+        <h2>Power</h2>
+        <p class="small">Stored energy: <span id="energyStored">0</span>/<span id="energyMax">100</span>Wmin</p>
+        <hr>
+        <details open>
+            <summary>Energy change</summary>
+            <hr class="soft">
+            <div class="column2">
+                <div class="end">
+                    <p class="small">Inflow of<br>+<span id="energyIn">0</span>Wmin</p>
+                    <p class="small">An average inflow of<br>+<span id="energyInAvg">0</span>Wmin</p>
+                </div>
+                <div>
+                    <p class="small">Outflow of<br>-<span id="energyOut">0</span>Wmin</p>
+                    <p class="small">An average outflow of<br>-<span id="energyOutAvg">0</span>Wmin</p>
+                </div>
+            </div>
+            <hr class="soft">
+            <p class="small">
+                Energy balance: <span id="energyBalance">0</span>Wmin<br>
+                Average balance: <span id="energyBalanceAvg">0</span>Wmin
+            </p>
+        </details>
+        <hr>
+        <details open>
+            <summary>Switch energy access</summary>
+            <hr class="soft">
+            <div id="roomRelays" class="padded flex"></div>
+        </details>
+        <hr>
+    </section>
+    <section hidden id="development">
+        <h2>Development</h2>
+        <details id="researchQueueDetails">
+            <summary>Research Queue <span class="small">(<span id="researchQueueLength">0</span>/<span id="researchQueueMax">1</span>)</span></summary>
+            <hr class="soft">
+            <div id="researchQueue"></div>
+        </details>
+        <hr>
+        <details>
+            <summary>Cumulative effects of Research</summary>
+            <hr class="soft">
+            <div id="researchCumulative"></div>
+        </details>
+        <hr>
+        <p class="small">There are some technical papers in the desk of your Cabin. If you <a href="https://github.com/velllectroniq">commit</a> some time and resources, you could implement those upgrades into the Minee.</p>
+    </section>
+    <section hidden id="minee">
+        <h2>Minee's Plan</h2>
+        <!-- svg to get from the other version -->
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" id="mineeRoomMap" viewBox="256 0 512 1024">
+            <path id="mineeMapMinee" class="svgMinee"
+                d="M 540 12 H 547 V 235 H 597 V 242 H 669
+                L 724 637
+                V 640
+                L 717 654
+                V 857 H 710 V 899 H 720 V 913 H 717 V 915 H 724 V 918 H 714 V 926 H 699 V 918 H 696 V 945
+                H 699 V 952 H 697 V 955 H 695 V 1012 H 689 V 955 H 687 V 952 H 683 V 955 H 681 V 1012 H 675 V 955 H 673 V 952 H 669 V 955 H 667 V 1012 H 661 V 955 H 659 V 952 H 655 V 955 H 653 V 1012 H 647 V 955 H 645 V 952 H 643 V 945 H 646
+                V 926
+                L 628 962
+                H 621 V 967 H 625 V 968 H 632 V 970 H 634 V 980 H 632 V 982 H 530 V 980 H 528 V 970 H 530 V 968 H 537 V 967 H 541
+                V 963 H 533 V 953 H 519 V 961 H 515 V 964 H 522 V 978 H 520 V 980
+
+                h -1 v 2 h -1 v -2 h -2
+                v 2 h -1 v -2 h -3
+                v 2 h -1 v -2 h -2
+                v 2 h -1 v -2 h -3
+                v 2 h -1 v -2 h -2
+                v 2 h -1 v -2 h -3
+                v 2 h -1 v -2 h -2
+                v 2 h -1 v -2 h -3
+                v 2 h -1 v -2 h -2
+                v 2 h -1 v -2 h -3
+                v 2 h -1 v -2 h -2
+                v 2 h -1 v -2 h -3
+                v 2 h -1 v -2 h -2
+                v 2 h -1 v -2 h -3
+                v 2 h -1 v -2
+
+                H 468 V 978 H 466 V 975 H 456 V 934 H 452 V 927 H 449 V 924 H 442 V 922 H 440 V 916 H 301 V 917 H 300 V 915 H 440 V 912 H 442 V 899 H 455 V 906 H 516 V 892 H 533 V 885 H 562
+                L 579 802
+                L 560 800
+                V 798 H 559
+                L 576 716
+                L 596 719
+                L 601 694
+                H 582
+                L 555 640
+                V 637 H 541 V 574 H 526 V 245 H 537 V 235 H 540
+                Z">
+                <title>The Minee</title>
+            </path>
+            <path id="mineeMapAntennae" class="svgRoom"
+                d="M 540 12 H 547 V 235 H 597 V 242 H 554 V 245 H 537 V 235 H 540 Z">
+                <title>Antennae</title>
+            </path>
+            <path id="mineeMapDrills" class="svgRoom"
+                d="M 646 899 H 696 V 945 H 699 V 952 H 697 V 955 H 695 V 1012 H 689 V 955 H 687 V 952 H 683 V 955 H 681 V 1012 H 675 V 955 H 673 V 952 H 669 V 955 H 667 V 1012 H 661 V 955 H 659 V 952 H 655 V 955 H 653 V 1012 H 647 V 955 H 645 V 952 H 643 V 945 H 646 Z">
+                <title>Drills</title>
+            </path>
+            <path id="mineeMapBrush" class="svgRoom"
+                d="M 469 950 H 519 V 961 H 515 V 964 H 522 V 978 H 520 V 980
+
+                h -1 v 2 h -1 v -2 h -2
+                v 2 h -1 v -2 h -3
+                v 2 h -1 v -2 h -2
+                v 2 h -1 v -2 h -3
+                v 2 h -1 v -2 h -2
+                v 2 h -1 v -2 h -3
+                v 2 h -1 v -2 h -2
+                v 2 h -1 v -2 h -3
+                v 2 h -1 v -2 h -2
+                v 2 h -1 v -2 h -3
+                v 2 h -1 v -2 h -2
+                v 2 h -1 v -2 h -3
+                v 2 h -1 v -2 h -2
+                v 2 h -1 v -2 h -3
+                v 2 h -1 v -2
+
+                H 468 V 978 H 466 V 964 H 473 V 961 H 469 Z">
+                <title>Brush</title>
+            </path>
+            <!-- what is this? -->
+            <!-- <path id="mineeMapResourceIntake" class="svgRoom"
+                d="M 442 899 H 455 V 906 H 449 V 924 H 442 V 922 H 440 V 916 H 301 V 917 H 300 V 915 H 440 V 912 H 442 Z">
+                <title>Resource Intake</title>
+            </path> -->
+            <path id="mineeMapResourceStorage" class="svgRoom"
+                d="M 526 245 H 554 V 242 H 669
+                L 724 637
+                V 640
+                L 698 693
+                L 697 694
+                H 582
+                L 581 693
+                L 555 641
+                V 637 H 541 V 574 H 526 Z">
+                <title>Resource Storage</title>
+            </path>
+            <path id="mineeMapResourceOutput" class="svgRoom"
+                d="M 673 272 H 680 V 270 H 694
+                L 708 378
+                V 381 H 701 V 383 H 688 Z">
+                <title>Resource Output</title>
+            </path>
+            <path id="mineeMapTracks" class="svgRoom"
+                d="M 544 955 H 618 V 963 H 621 V 967 H 625 V 968 H 632
+                l 2 2
+                V 980 l -2 2
+                H 530 l -2 -2
+                V 970 l 2 -2
+                H 537 V 967 H 541 V 963 H 544 Z">
+                <title>Tracks</title>
+            </path>
+            <path id="mineeMapWeapons" class="svgRoom"
+                d="M 717 654 V 857 H 664 V 768 H 629 V 694 H 697
+                L 698 693 Z">
+                <title>Weapons</title>
+            </path>
+            <path id="mineeMapResearch" class="svgRoom"
+                d="M 533 885 H 562 V 906 H 516 V 892 H 533 Z">
+                <title>Research</title>
+            </path>
+            <path id="mineeMapFarm" class="svgRoom"
+                d="M 576 716 L 596 719 L 579 802 L 560 800 L 559 798 Z">
+                <title>Farm</title>
+            </path>
+            <path id="mineeMapGenerator" class="svgRoom"
+                d="M 533 934 H 604 V 955 H 544 V 963 H 533 Z">
+                <title>Generator</title>
+            </path>
+            <path id="mineeMapRadar" class="svgRoom"
+                d="M 456 934 H 477 V 950 H 469 V 961 H 473 V 964 H 466 V 975 H 456 Z">
+                <title>Radar</title>
+            </path>
+            <path id="mineeMapHouse" class="svgRoom"
+                d="M 696 899 H 720 V 913 H 717 V 915 H 724 V 918 H 714 V 926 H 699 V 918 H 696 Z">
+                <title>House</title>
+            </path>
+        </svg>
+        <hr>
+        <p class="small">Minee ID: <span>PF68b76102-Z72-Y83L1</span><br>Destination Planet: <span>PF68b76102 [Puffy]</span></p>
+    </section>
+</div>
+
+
+
+<main>
+    <section id="emptyMain" class="allCenter">
+        <p id="backTitle" class="noSelect">Z72</p>
+        <p class="small center noSelect">version <span id="versionNumber" class="small"></span></p>
+        <p>
+            TODO:
+            <ul>
+            </ul>
+        </p>
+    </section>
+    </section>
+    <section hidden id="systemMap">
+        <h2>System Map</h2>
+        <div class="map">
+            <!-- DSO = Deep Space Observatory -->
+            <p class="small noSelect">System PF68b76102 captured by the DSO<br>Description added by the Central SFN Retransmitter Station</p>
+            <!-- cameraSetup:secondCamera(times92) relativeRotation:inRad filtersList:[noBlur, noStars, noBackground] -->
+            <p id="systemDSOinfo" class="small noSelect">PF68b76102_DSO .c: cam_2(92) .r: 1e-16 .f: nBlur , nStar , nBack ;</p>
+            <div id="systemMapObjects">
+                <div id="systemObjectPuff-68b" class="systemObjectContainer selective" title="Star Puff-68b">
+                    <div id="systemObjectPuff-68bShape"></div>
+                </div>
+                <div id="systemObjectPuffie" class="systemObjectContainer selective" title="Planet Puffie">
+                    <div id="systemObjectPuffieShape"></div>
+                </div>
+                <div id="systemObjectPuffy" class="systemObjectContainer selective" title="Planet Puffy">
+                    <div id="systemObjectPuffyShape"></div>
+                </div>
+                <div id="systemObjectPuffly" class="systemObjectContainer selective" title="Planet Puffly">
+                    <div id="systemObjectPufflyShape"></div>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <!-- should the segment contain a kingdom?? or vice versa? or not at all? -->
+        <!-- <details>
+            <summary class="small">Showing the map of Η:ηγτ:PF68b76102</summary>
+            <hr class="soft">
+            <p id="mapPath" class="small">
+                /> kingdom: Eta [Η]<br>
+                /> stellarGroup: Eta Gamma Tau [ηγτ]<br>
+                /> starSystem: &lt;none&gt; [PF68b76102]
+            </p>
+        </details>
+        <hr> -->
+    </section>
+    <section hidden id="drilling">
+        <h2>Drilling</h2>
+        <div class="map">
+            <div id="drills" class="mapDiv"></div>
+        </div>
+        <hr>
+    </section>
+    <section hidden id="manufacturing">
+        <h2>Manufacturing</h2>
+        <div id="manufacturingDiv"></div>
+    </section>
+    <section hidden id="tileMap" class="allHigh">
+        <h2>Map</h2>
+        <div id="surfaceMap" class="map">
+            <div id="mapOres"></div>
+            <div id="mapEnemies"></div>
+            <div id="mapMinee">
+                <img id="mapMineeImg" src="./img/mineeIcon.svg" title="Minee's Position">
+            </div>
+            <div id="mapSelectorDiv">
+                <div id="mapSelectorCircle"></div>
+                <div id="mapRange"></div>
+            </div>
+        </div>
+        <hr>
+        <details open>
+            <summary class="relative">Map Controls</summary>
+            <hr class="soft">
+            <div id="mapControls" class="padded flex"></div>
+        </details>
+        <hr>
+        <div class="flexRow">
+            <button id="mapRefreshButton" class="bigButton" title="Refresh the Map Selector">⟳</button>
+        </div>
+        <hr>
+    </section>
+    <section hidden id="generator">
+        <h2>Generator</h2>
+        <details>
+            <summary>Burning Generator</summary>
+            <hr class="soft">
+        </details>
+        <hr>
+        <details>
+            <summary>Nuclear Reactor</summary>
+            <hr class="soft">
+        </details>
+        <hr>
+    </section>
+    <section hidden id="research">
+        <!-- research tree -->
+        <div id="researchTree">
+            <svg id="researchEdges" class="noSelect" xmlns="http://www.w3.org/2000/svg" width="4096" height="4096" viewBox="-2048, -2048, 4096, 4096"></svg>
+            <div id="researchNodes"></div>
+        </div>
+    </section>
+    <section hidden id="cabin">
+        <h2>Your Cabin</h2>
+        <details open>
+            <summary>Items on Shelves <span class="small">(<span id="itemsAmount"></span>/<span id="itemsMaxAmount"></span>)</span></summary>
+            <hr class="soft">
+            <div id="cabinShelves" class="padded"></div>
+        </details>
+        <hr>
+        <details class="allHigh flex">
+            <summary>The Periodic Table of the Elements</summary>
+            <hr class="soft">
+            <p class="small center">The table of properties of the building blocks of matter, as proposed by the High Count of Sciences at the Second Council of the Sciences in n1659 after the discovery of the <q>Last Elemental</q> by Ksie Waz and team at the Central University for the Alpha Galaxy</p>
+            <hr class="soft">
+            <div id="periodicTableDiv" class="flexGrow">
+                <table id="periodicTable">
+                    <thead class="center">
+                        <tr>
+                            <th>Group</th>
+                            <th>1</th>
+                            <th>2</th>
+                            <th colspan="2" class="spacerCell"></th>
+                            <th>3</th>
+                            <th>4</th>
+                            <th>5</th>
+                            <th>6</th>
+                            <th>7</th>
+                            <th>8</th>
+                            <th>9</th>
+                            <th>10</th>
+                            <th>11</th>
+                            <th>12</th>
+                            <th>13</th>
+                            <th>14</th>
+                            <th>15</th>
+                            <th>16</th>
+                            <th>17</th>
+                            <th>18</th>
+                        </tr>
+                        <tr>
+                            <th>Period</th>
+                            <td class="small"><pre>Hydrogen & alkali metals</pre></td>
+                            <td class="small"><pre>Alkaline earth metals</pre></td>
+                            <td class="small" colspan="12"></td>
+                            <td class="small"><pre>Triels</pre></td>
+                            <td class="small"><pre>Tetrels</pre></td>
+                            <td class="small"><pre>Pnictogens</pre></td>
+                            <td class="small"><pre>Chalcogens</pre></td>
+                            <td class="small"><pre>Halogens</pre></td>
+                            <td class="small"><pre>Noble Gasses</pre></td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- I hereby grant onclick= privilages -->
+                        <tr>
+                            <th>1</th>
+                            <td class="ele" onclick="selectElement(1)"><pre>Hydrogen</pre>H<pre>1.0080</pre></td>
+                            <td colspan="18"></td>
+                            <td class="ele"><pre>Helium</pre>He<pre>4.0026</pre></td>
+                        </tr>
+                        <tr>
+                            <th>2</th>
+                            <td class="ele"><pre>Lithium</pre>Li<pre>6.94</pre></td>
+                            <td class="ele"><pre>Beryllium</pre>Be<pre>9.0122</pre></td>
+                            <td colspan="12"></td>
+                            <td class="ele"><pre>Boron</pre>B<pre>10.81</pre></td>
+                            <td class="ele"><pre>Carbon</pre>C<pre>12.011</pre></td>
+                            <td class="ele"><pre>Nitrogen</pre>N<pre>14.007</pre></td>
+                            <td class="ele"><pre>Oxygen</pre>O<pre>15.999</pre></td>
+                            <td class="ele"><pre>Fluorine</pre>F<pre>18.998</pre></td>
+                            <td class="ele"><pre>Neon</pre>Ne<pre>20.180</pre></td>
+                        </tr>
+                        <tr>
+                            <th>3</th>
+                            <td class="ele"><pre>Sodium</pre>Na<pre>22.990</pre></td>
+                            <td class="ele"><pre>Magnesium</pre>Mg<pre>24.305</pre></td>
+                            <td colspan="12"></td>
+                            <td class="ele"><pre>Aluminium</pre>Al<pre>26.982</pre></td>
+                            <td class="ele"><pre>Silicon</pre>Si<pre>28.085</pre></td>
+                            <td class="ele"><pre>Phosphorus</pre>P<pre>30.974</pre></td>
+                            <td class="ele"><pre>Sulfur</pre>S<pre>32.06</pre></td>
+                            <td class="ele"><pre>Chlorine</pre>Cl<pre>35.45</pre></td>
+                            <td class="ele"><pre>Argon</pre>Ar<pre>39.95</pre></td>
+                        </tr>
+                        <tr>
+                            <th>4</th>
+                            <td class="ele"><pre>Potassium</pre>K<pre>39.098</pre></td>
+                            <td class="ele"><pre>Calcium</pre>Ca<pre>40.078</pre></td>
+                            <td colspan="2"></td>
+                            <td class="ele"><pre>Scandium</pre>Sc<pre>44.956</pre></td>
+                            <td class="ele"><pre>Titanium</pre>Ti<pre>47.867</pre></td>
+                            <td class="ele"><pre>Vanadium</pre>V<pre>50.942</pre></td>
+                            <td class="ele"><pre>Chromium</pre>Cr<pre>51.996</pre></td>
+                            <td class="ele"><pre>Manganese</pre>Mn<pre>54.938</pre></td>
+                            <td class="ele"><pre>Iron</pre>Fe<pre>55.845</pre></td>
+                            <td class="ele"><pre>Cobalt</pre>Co<pre>58.933</pre></td>
+                            <td class="ele"><pre>Nickel</pre>Ni<pre>58.693</pre></td>
+                            <td class="ele"><pre>Copper</pre>Cu<pre>63.546</pre></td>
+                            <td class="ele"><pre>Zinc</pre>Zn<pre>65.38</pre></td>
+                            <td class="ele"><pre>Gallium</pre>Ga<pre>69.723</pre></td>
+                            <td class="ele"><pre>Germanium</pre>Ge<pre>72.630</pre></td>
+                            <td class="ele"><pre>Arsenic</pre>As<pre>74.922</pre></td>
+                            <td class="ele"><pre>Selenium</pre>Se<pre>78.971</pre></td>
+                            <td class="ele"><pre>Bromine</pre>Br<pre>79.904</pre></td>
+                            <td class="ele"><pre>Krypton</pre>Kr<pre>83.798</pre></td>
+                        </tr>
+                        <tr>
+                            <th>5</th>
+                            <td class="ele"><pre>Rubidium</pre>Rb<pre>85.468</pre></td>
+                            <td class="ele"><pre>Strontium</pre>Sr<pre>87.62</pre></td>
+                            <td colspan="2"></td>
+                            <td class="ele"><pre>Yttrium</pre>Y<pre>88.906</pre></td>
+                            <td class="ele"><pre>Zirconium</pre>Zr<pre>91.224</pre></td>
+                            <td class="ele"><pre>Niobium</pre>Nb<pre>92.906</pre></td>
+                            <td class="ele"><pre>Molybdenum</pre>Mo<pre>95.95</pre></td>
+                            <td class="ele"><pre>Technetium</pre>Tc<pre>[97]</pre></td>
+                            <td class="ele"><pre>Ruthenium</pre>Ru<pre>101.07</pre></td>
+                            <td class="ele"><pre>Rhodium</pre>Rh<pre>102.91</pre></td>
+                            <td class="ele"><pre>Palladium</pre>Pd<pre>106.42</pre></td>
+                            <td class="ele"><pre>Silver</pre>Ag<pre>107.87</pre></td>
+                            <td class="ele"><pre>Cadmium</pre>Cd<pre>112.41</pre></td>
+                            <td class="ele"><pre>Indium</pre>In<pre>114.82</pre></td>
+                            <td class="ele"><pre>Tin</pre>Sn<pre>118.71</pre></td>
+                            <td class="ele"><pre>Antimony</pre>Sb<pre>121.76</pre></td>
+                            <td class="ele"><pre>Tellurium</pre>Te<pre>127.60</pre></td>
+                            <td class="ele"><pre>Iodine</pre>I<pre>126.90</pre></td>
+                            <td class="ele"><pre>Xenon</pre>Xe<pre>131.29</pre></td>
+                        </tr>
+                        <tr>
+                            <th>6</th>
+                            <td class="ele"><pre>Caesium</pre>Cs<pre>132.91</pre></td>
+                            <td class="ele"><pre>Barium</pre>Ba<pre>137.33</pre></td>
+                            <td colspan="1"></td>
+                            <td class="center small">&lt;f<sub>1</sub>&gt;</td>
+                            <td class="ele"><pre>Lutetium</pre>Lu<pre>174.97</pre></td>
+                            <td class="ele"><pre>Hafnium</pre>Hf<pre>178.49</pre></td>
+                            <td class="ele"><pre>Tantalum</pre>Ta<pre>180.95</pre></td>
+                            <td class="ele"><pre>Tungsten</pre>W<pre>183.84</pre></td>
+                            <td class="ele"><pre>Rhenium</pre>Re<pre>186.21</pre></td>
+                            <td class="ele"><pre>Osmium</pre>Os<pre>190.23</pre></td>
+                            <td class="ele"><pre>Iridium</pre>Ir<pre>192.22</pre></td>
+                            <td class="ele"><pre>Platinum</pre>Pt<pre>195.08</pre></td>
+                            <td class="ele"><pre>Gold</pre>Au<pre>196.97</pre></td>
+                            <td class="ele"><pre>Mercury</pre>Hg<pre>200.59</pre></td>
+                            <td class="ele"><pre>Thallium</pre>Tl<pre>204.38</pre></td>
+                            <td class="ele"><pre>Lead</pre>Pb<pre>207.2</pre></td>
+                            <td class="ele"><pre>Bismuth</pre>Bi<pre>208.98</pre></td>
+                            <td class="ele"><pre>Polonium</pre>Po<pre>[209]</pre></td>
+                            <td class="ele"><pre>Astatine</pre>At<pre>[210]</pre></td>
+                            <td class="ele"><pre>Radon</pre>Rn<pre>[222]</pre></td>
+                        </tr>
+                        <tr>
+                            <th>7</th>
+                            <td class="ele"><pre>Francium</pre>Fr<pre>[223]</pre></td>
+                            <td class="ele"><pre>Radium</pre>Ra<pre>[226]</pre></td>
+                            <td colspan="1"></td>
+                            <td class="center small">&lt;f<sub>2</sub>&gt;</td>
+                            <td class="ele"><pre>Lawrencium</pre>Lr<pre>[266]</pre></td>
+                            <td class="ele"><pre>Rutherfordium</pre>Rf<pre>[267]</pre></td>
+                            <td class="ele"><pre>Dubnium</pre>Db<pre>[268]</pre></td>
+                            <td class="ele"><pre>Seaborgium</pre>Sg<pre>[267]</pre></td>
+                            <td class="ele"><pre>Bohrium</pre>Bh<pre>[270]</pre></td>
+                            <td class="ele"><pre>Hassium</pre>Hs<pre>[271]</pre></td>
+                            <td class="ele"><pre>Meitnerium</pre>Mt<pre>[278]</pre></td>
+                            <td class="ele"><pre>Darmstadtium</pre>Ds<pre>[281]</pre></td>
+                            <td class="ele"><pre>Roentgenium</pre>Rg<pre>[282]</pre></td>
+                            <td class="ele"><pre>Copernicium</pre>Cn<pre>[285]</pre></td>
+                            <td class="ele"><pre>Nihonium</pre>Nh<pre>[286]</pre></td>
+                            <td class="ele"><pre>Flerovium</pre>Fl<pre>[289]</pre></td>
+                            <td class="ele"><pre>Moscovium</pre>Mc<pre>[290]</pre></td>
+                            <td class="ele"><pre>Livermorium</pre>Lv<pre>[293]</pre></td>
+                            <td class="ele"><pre>Tennessine</pre>Ts<pre>[294]</pre></td>
+                            <td class="ele"><pre>Oganesson</pre>Og<pre>[294]</pre></td>
+                        </tr>
+                        <tr>
+                            <th>8</th>
+                            <td class="ele">119<pre>[322]</pre></td>
+                            <td class="ele">120<pre>[325]</pre></td>
+                            <td class="center small">&lt;g<sub>1</sub>&gt;</td>
+                            <td class="center small">&lt;f<sub>3</sub>&gt;</td>
+                            <td class="ele">153</td>
+                            <td class="ele">154</td>
+                            <td class="ele">155</td>
+                            <td class="ele">156<pre>[445]</pre></td>
+                            <td class="ele">157<pre>[448]</pre></td>
+                            <td class="ele">158<pre>[452]</pre></td>
+                            <td class="ele">159<pre>[456]</pre></td>
+                            <td class="ele">160<pre>[459]</pre></td>
+                            <td class="ele">161<pre>[463]</pre></td>
+                            <td class="ele">162<pre>[466]</pre></td>
+                            <td class="ele">163<pre>[470]</pre></td>
+                            <td class="ele">164<pre>[474]</pre></td>
+                            <td class="ele">165<pre>[477]</pre></td>
+                            <td class="ele">166<pre>[481]</pre></td>
+                            <td class="ele">167<pre>[485]</pre></td>
+                            <td class="ele"><pre>Wazon</pre>Wa<pre>[489]</pre></td>
+                        </tr>
+                        <tr><td class="spacerCell" colspan="20"></td></tr>
+                        <tr>
+                            <th>6</th>
+                            <td colspan="3"></td>
+                            <td class="center small">f<sub>1</sub>:</td>
+                            <td class="ele"><pre>Lanthanum</pre>La<pre>138.91</pre></td>
+                            <td class="ele"><pre>Cerium</pre>Ce<pre>140.12</pre></td>
+                            <td class="ele"><pre>Praseodymium</pre>Pr<pre>140.91</pre></td>
+                            <td class="ele"><pre>Neodymium</pre>Nd<pre>144.24</pre></td>
+                            <td class="ele"><pre>Promethium</pre>Pm<pre>[145]</pre></td>
+                            <td class="ele"><pre>Samarium</pre>Sm<pre>150.36</pre></td>
+                            <td class="ele"><pre>Europium</pre>Eu<pre>151.96</pre></td>
+                            <td class="ele"><pre>Gadolinium</pre>Gd<pre>157.25</pre></td>
+                            <td class="ele"><pre>Terbium</pre>Tb<pre>158.93</pre></td>
+                            <td class="ele"><pre>Dysprosium</pre>Dy<pre>162.50</pre></td>
+                            <td class="ele"><pre>Holmium</pre>Ho<pre>164.93</pre></td>
+                            <td class="ele"><pre>Erbium</pre>Er<pre>167.26</pre></td>
+                            <td class="ele"><pre>Thulium</pre>Tm<pre>168.93</pre></td>
+                            <td class="ele"><pre>Ytterbium</pre>Yb<pre>173.05</pre></td>
+                        </tr>
+                        <tr>
+                            <th>7</th>
+                            <td colspan="3"></td>
+                            <td class="center small">f<sub>2</sub>:</td>
+                            <td class="ele"><pre>Actinium</pre>Ac<pre>[227]</pre></td>
+                            <td class="ele"><pre>Thorium</pre>Th<pre>232.04</pre></td>
+                            <td class="ele"><pre>Protactinium</pre>Pa<pre>231.04</pre></td>
+                            <td class="ele"><pre>Uranium</pre>U<pre>238.03</pre></td>
+                            <td class="ele"><pre>Neptunium</pre>Np<pre>[237]</pre></td>
+                            <td class="ele"><pre>Plutonium</pre>Pu<pre>[244]</pre></td>
+                            <td class="ele"><pre>Americium</pre>Am<pre>[243]</pre></td>
+                            <td class="ele"><pre>Curium</pre>Cm<pre>[247]</pre></td>
+                            <td class="ele"><pre>Berkelium</pre>Bk<pre>[247]</pre></td>
+                            <td class="ele"><pre>Californium</pre>Cf<pre>[251]</pre></td>
+                            <td class="ele"><pre>Einsteinium</pre>Es<pre>[252]</pre></td>
+                            <td class="ele"><pre>Fermium</pre>Fm<pre>[257]</pre></td>
+                            <td class="ele"><pre>Mendelevium</pre>Md<pre>[258]</pre></td>
+                            <td class="ele"><pre>Nobelium</pre>No<pre>[259]</pre></td>
+                        </tr>
+                        <tr>
+                            <th>8</th>
+                            <td colspan="3"></td>
+                            <td class="center small">f<sub>3</sub>:</td>
+                            <td class="ele">139</td>
+                            <td class="ele">140</td>
+                            <td class="ele">141</td>
+                            <td class="ele">142</td>
+                            <td class="ele">143</td>
+                            <td class="ele">144</td>
+                            <td class="ele">145</td>
+                            <td class="ele">146</td>
+                            <td class="ele">147</td>
+                            <td class="ele">148</td>
+                            <td class="ele">149</td>
+                            <td class="ele">150</td>
+                            <td class="ele">151</td>
+                            <td class="ele">152</td>
+                        </tr>
+                        <tr><td class="spacerCell" colspan="20"></td></tr>
+                        <tr>
+                            <th>8</th>
+                            <td colspan="1"></td>
+                            <td class="center small">g<sub>1</sub>:</td>
+                            <td class="ele">121</td>
+                            <td class="ele">122</td>
+                            <td class="ele">123</td>
+                            <td class="ele">124</td>
+                            <td class="ele">125</td>
+                            <td class="ele">126</td>
+                            <td class="ele">127</td>
+                            <td class="ele">128</td>
+                            <td class="ele">129</td>
+                            <td class="ele">130</td>
+                            <td class="ele">131</td>
+                            <td class="ele">132</td>
+                            <td class="ele">133</td>
+                            <td class="ele">134</td>
+                            <td class="ele">135</td>
+                            <td class="ele">136</td>
+                            <td class="ele">137</td>
+                            <td class="ele">138</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </details>
+        <hr>
+    </section>
+</main>
+
+
+
+<div id="selector" class="allHigh">
+    <section hidden id="resourceSelector" class="allHigh">
+        <!-- describes a resource -->
+        <div class="flex allHigh">
+            <h2 id="resourceName" class="underline"></h2>
+            <p class="small">
+                Amount in Storage: <span id="resourceAmount"></span><br>
+                Mass: <span id="resourceMass">0</span>kg (<span id="resourceUnitMass"></span>kg per <span id="resourceUnit" class="small"></span>)</p>
+            <hr>
+            <p id="resourceChemicalFormula" class="small"></p>
+            <hr class="soft">
+            <p id="resourceDesc"></p>
+            <div class="flexBottom">
+                <hr>
+                <details>
+                    <summary>Product of</summary>
+                    <hr class="soft">
+                    <div id="resourceRecipesOutput"></div>
+                </details>
+                <hr>
+                <details>
+                    <summary>Used in</summary>
+                    <hr class="soft">
+                    <div id="resourceRecipesInput"></div>
+                </details>
+            </div>
+        </div>
+    </section>
+    <section hidden id="recipeSelector" class="allHigh">
+        <!-- describes a recipe -->
+        <div class="flex allHigh">
+            <h2 id="recipeName" class="underline"></h2>
+            <p class="small">Processed in the <span id="recipeRoom"></span></p>
+            <hr>
+            <details open>
+                <summary>Inputs <span class="small">(Takes <span id="recipeTime"></span> at <span id="recipeEnergy"></span>)</span></summary>
+                <hr class="soft">
+                <div id="recipeInputs"></div>
+            </details>
+            <hr>
+            <details open>
+                <summary>Outputs</summary>
+                <hr class="soft">
+                <div id="recipeOutputs"></div>
+            </details>
+            <hr>
+            <p id="recipeDesc"></p>
+            <div class="flexBottom">
+                <div class="debugButton" hidden>
+                    <hr>
+                    <button id="recipeMake" class="bigButton" data-to-make="">Make It Now</button>
+                </div>
+                <hr>
+                <div class="flexRow">
+                    <button id="queueRecipe" class="bigButton" data-to-queue=""></button>
+                    <hr>
+                    <input type="number" min="1" max="2" step="1" id="recipeAmount" placeholder="×n">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section hidden id="researchSelector" class="allHigh">
+        <!-- describes a research -->
+        <div class="flex allHigh">
+            <h2 id="researchName" class="underline"></h2>
+            <p class="small">Level: <span id="researchLevel"></span>/<span id="researchMaxLevel"></span></p>
+            <hr>
+            <div id="researchNotMaxed">
+                <details open>
+                    <summary>Requirements <span class="small">(Takes <span id="researchTime"></span> at <span id="researchEnergy"></span>)</span></summary>
+                    <hr class="soft">
+                    <div id="researchInputs"></div>
+                </details>
+                <hr>
+            </div>
+            <details>
+                <summary>Effects</summary>
+                <hr class="soft">
+                <div id="researchEffects"></div>
+            </details>
+            <hr>
+            <p id="researchDesc"></p>
+            <p class="end"><q id="researchQuote"></q></p>
+            <div class="flexBottom">
+                <div class="debugButton" hidden>
+                    <hr>
+                    <button id="researchUpgrade" class="bigButton">Upgrade Research Now</button>
+                </div>
+                <hr>
+                <button id="queueResearch" class="bigButton" data-to-queue=""></button>
+            </div>
+        </div>
+    </section>
+    <section hidden id="biomeSelector">
+        <!-- describes a biome -->
+        <h2 id="biomeName" class="underline"></h2>
+        <p class="small">Average temperature: <span id="biomeAvgTemp"></span>°C</p>
+        <hr>
+        <details open>
+            <summary>Soils/Base Rocks</summary>
+            <hr class="soft">
+            <div id="biomeSoil" class="padded"></div>
+        </details>
+        <hr>
+        <details open>
+            <summary>Possible Resource Deposits</summary>
+            <hr class="soft">
+            <div id="biomeDeposits" class="padded"></div>
+        </details>
+        <hr>
+        <p id="biomeDesc"></p>
+        <hr class="soft">
+        <p class="small">The Purity of the Deposit refers to how much of the resource the Minee is able to extract from it in one extraction cycle; i.e. an extraction from a deposit with 1% purity will only provide one hundreth of the resources as the same Deposit with 100% purity.</p>
+    </section>
+    <section hidden id="systemObjectSelector">
+        <h2 id="systemObjectName"></h2>
+        <p class="small"><span id="systemObjectType" class="small"></span> in the <span>PF68b76102</span> star system.</p>
+        <hr class="soft">
+        <p id="systemObjectDesc"></p>
+    </section>
+    <section hidden id="drillSelector" class="allHigh">
+        <div class="flex allHigh">
+            <h2 id="drillName">Drill <span class="small">#</span><span id="drillNID"></span></h2>
+            <p class="small">
+                Level: <span id="drillLevel"></span> (<span id="drillLevelNum"></span>/<span id="drillLevelMax"></span>)
+            </p>
+            <hr class="soft">
+            <p class="small">
+                Drilling speed: <span id="drillSpeed">0</span>m/min<br>
+                Max depth: <span id="drillDepth"></span>m<br>
+                Durability: <span id="drillDurabilityUsed"></span>/<span id="drillDurability"></span> actions<br>
+                Efficiency: <span id="drillEfficiency">0</span>%
+            </p>
+            <hr>
+            <details open>
+                <summary><span id="drillWorkType">Upgrade</span> Cost <span class="small">(Takes <span id="drillUpgradeTime"></span> at <span id="drillUpgradeEnergy"></span>)</span></summary>
+                <hr class="soft">
+                <div id="drillUpgradeCost"></div>
+            </details>
+            <hr>
+            <p class="small">The efficiency of the drill refers to how likely it is to produce resources in a given extraction attempt; i.e. a drill with 1% efficiency won't provide any resources 99% of the time.</p>
+            <div class="flexBottom">
+                <div class="debugButton" hidden>
+                    <hr>
+                    <button id="drillUpgradeNow" class="bigButton">Upgrade Instantly</button>
+                </div>
+                <hr>
+                <div class="flexRow">
+                    <button id="drillUpgrade" class="bigButton flexGrow">Upgrade Drill</button>
+                    <hr>
+                    <button id="drillDispatch" class="bigButton flexGrow">Dispatch Drill</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="depositSelector" hidden>
+        <h2 id="depositSelectorName" class="underline"></h2>
+        <!-- <p class="small">
+            Range of purities: [<span id="depositSelectorPurityMin">0</span>%, <span id="depositSelectorPurityMax">100</span>%]<br>
+            Range of sizes: [<span id="depositSelectorSizeMin">0</span>km, <span id="depositSelectorSizeMax">100</span>km]
+        </p>
+        <hr> -->
+        <details open>
+            <summary>Resources obtained by Brushing</summary>
+            <hr class="soft">
+            <div id="depositSelectorBrush" class="padded"></div>
+        </details>
+        <hr>
+        <details open>
+            <summary>Resources obtained by Drilling</summary>
+            <hr class="soft">
+            <div id="depositSelectorDrill" class="padded"></div>
+        </details>
+        <hr>
+    </section>
+    <section id="enemySelector" hidden>
+        <h2 id="enemySelectorName" class="underline"></h2>
+        <img id="enemyImg" class="itemImg" width="64" height="32">
+        <hr>
+        <p class="small">
+            Size: <span id="enemySize">0 - 0</span>km<br>
+            Speed: <span id="enemySpeed">0</span>m/min<br>
+            Detection range: <span id="enemyRange">0</span>km<br>
+            Slowdown on touchdown: <span id="enemySlow">0</span>%
+        </p>
+    </section>
+    <section id="gunSelector" hidden>
+        <h2 id="gunSelectorName"></h2>
+    </section>
+    <section id="mapSelector" hidden>
+        <h2 id="mapSelectorName">Map</h2>
+        <p class="small">
+            Position: <span id="mapSelectorPositionX"></span>°<span id="mapSelectorPositionXletter" class="small">E</span>, <span id="mapSelectorPositionY"></span>°<span id="mapSelectorPositionYletter" class="small">N</span><br>
+            Distance to the Minee: <span id="mapSelectorDistance"></span>m
+        </p>
+        <hr>
+        <details open>
+            <summary>Resource Deposits</summary>
+            <hr class="soft">
+            <div id="mapSelectorResourceDeposits"></div>
+        </details>
+        <hr>
+        <details open>
+            <summary>Enemies</summary>
+            <hr class="soft">
+            <div id="mapSelectorEnemies"></div>
+        </details>
+        <hr>
+    </section>
+</div>
+
+<footer id="console" class="flex">
+    <div id="consoleText" class="flexGrow"></div>
+    <hr>
+    <div class="flexRow">
+        <input type="text" id="consoleCommand" class="flexGrow" placeholder="%command" title="Input a command to the Minee Onboard Console Komputer">
+        <hr>
+        <button id="consoleCopy" title="Copy the Minee's Console">=</button>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+<!-- the minee is 240x96m -->
+<!-- the minee's front is oriented to the right, so that orienting it in the code makes sense -->
+
+<!-- this image is empty, because the scale is so small that it doesn't make any sense to add detail -->
+<!-- <rect width="240" height="96" fill="#404040"></rect> -->
+
+</svg>

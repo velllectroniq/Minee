@@ -1,0 +1,74 @@
+<!-- 1 s = 1 day = 24 h -->
+
+<!-- 1px = 1/1024 AU = 146,091,670.60546875 m -->
+<!-- THESE VALUES ARE mostly CANNON -->
+
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">
+    <g>
+        <rect width="1024" height="1024" fill="#000000"></rect>
+        <circle cx="512" cy="512" r="36.2"  fill="none" stroke="#505050"></circle>
+        <circle cx="512" cy="512" r="268.9" fill="none" stroke="#505050"></circle>
+        <circle cx="512" cy="512" r="345.8" fill="none" stroke="#505050"></circle>
+    </g>
+
+    <g transform="translate(512, 512)">
+        <circle cx="0" cy="0" r="5.4760137705623105503198850008766" fill="#fad6a5">
+            <title>Star of Puff 86b</title>
+        </circle>
+
+        <circle cx="0" cy="-36.2" r="1" fill="#928989">
+            <title>Puffie</title>
+            <animateTransform
+                attributeName="transform" attributeType="XML" type="rotate"
+                from="0" to="360" dur="5.6" repeatCount="indefinite"/>
+        </circle>
+
+        <circle cx="0" cy="-268.9" r="1" fill="#2d7c9f">
+            <title>Puffy</title>
+            <animateTransform
+                attributeName="transform" attributeType="XML" type="rotate"
+                from="0" to="360" dur="112.9" repeatCount="indefinite"/>
+        </circle>
+
+        <circle cx="0" cy="-345.8" r="1" fill="#c4ddf3">
+            <title>Puffly</title>
+            <animateTransform
+                attributeName="transform" attributeType="XML" type="rotate"
+                from="0" to="360" dur="164.6" repeatCount="indefinite"/>
+        </circle>
+    </g>
+</svg>
+
+<!--
+
+
+
+T^2  cc  a^3
+
+5.6     0.070703125
+112.9   0.5251953125
+164.6   0.675390625
+
+
+y       0.070703125
+112.9   0.5251953125
+x       0.675390625
+
+y              0.000353440105915069580078125
+12,746.41      0.144864684112370014190673828125
+x              0.308081119596958160400390625
+
+=>
+
+12,746.41 / 0.144864684112370014190673828125 = cc
+=> cc = 87,988.387770981805458949974308386
+
+=> x^2 = 27,107.561016015376454795142202567
+   y^2 = 31.098625093072022323844401812874
+
+=> x = 164.64373968060667339305777772516 = 164.6
+   y = 5.5766141244550911032012167514875 = 5.6
+
+
+
+-->

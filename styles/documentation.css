@@ -1,0 +1,642 @@
+
+:root {
+    /* Main colors */
+    --background: #000000;
+    --border: #808080;
+    --borderSelect: #606060;
+    --dark: #505050;
+    --blackSelect: #303030; /* When selecting something dark */
+    --text: #f0f0f0;
+    --hover: #c0c0c0;
+
+    --accentLight: #e6af6a;
+    --accent: #cd9957;
+    --accentDark: #9c6d32;
+
+    --warningLight: #bd6b44;
+    --warning: #ac4136;
+    --warningDark: #6c3434;
+
+    --transLight: #00000040;
+    --trans: #00000080;
+    --transDark: #000000c0;
+
+    --transparent: #00000000;
+
+    /* Other colors */
+    --purple1: #5A444E;
+    --purple2: #786072;
+    --blue1: #8E8897;
+    --blue2: #B1B0BF;
+    --blue3: #676786;
+    --blue4: #4C547A;
+
+    --green1: #384D52;
+    --green2: #3E625E;
+    --green3: #4A806B;
+    --green4: #5FA367;
+    --green5: #96C083;
+
+    --starPuff86b : #fad6a5;
+    --planetPuffie: #928989;
+    --planetPuffy : #2d7c9f;
+    --planetPuffly: #c4ddf3;
+
+    /* TIMES OF DAY */
+    --timeOfDay0:  #002261a0;
+    --timeOfDay1:  #052562a0;
+    --timeOfDay2:  #0a2963a0;
+    --timeOfDay3:  #0e2c64a0;
+    --timeOfDay4:  #133065a0;
+    --timeOfDay5:  #183366a0;
+    --timeOfDay6:  #1d3767a0;
+    --timeOfDay7:  #223a67a0;
+    --timeOfDay8:  #263e68a0;
+    --timeOfDay9:  #2b4169a0;
+    --timeOfDay10: #30446aa0;
+    --timeOfDay11: #35486ba0;
+    --timeOfDay12: #3a4b6ca0;
+    --timeOfDay13: #3e4f6da0;
+    --timeOfDay14: #43526ea0;
+    --timeOfDay15: #48566fa0;
+    --timeOfDay16: #4d5970a0;
+    --timeOfDay17: #525c71a0;
+    --timeOfDay18: #566072a0;
+    --timeOfDay19: #5b6372a0;
+    --timeOfDay20: #606773a0;
+    --timeOfDay21: #656a74a0;
+    --timeOfDay22: #6a6e75a0;
+    --timeOfDay23: #6e7176a0;
+    --timeOfDay24: #737577a0;
+    --timeOfDay25: #787878a0;
+
+    -webkit-user-drag: none;
+
+    font-size: 16px;
+}
+
+*, *::before, *::after, ::backdrop {
+    cursor: crosshair;
+    box-sizing: border-box;
+}
+
+*::selection {
+    color: var(--text);
+    background-color: var(--dark);
+}
+
+body {
+    margin: 0;
+    overflow: overlay;
+}
+
+::-webkit-scrollbar {
+    background-color: var(--background);
+    width: 0.5vw;
+    height: 0.5vw;
+}
+
+::-webkit-scrollbar-track-piece:vertical {
+    border-right: 0.125vw solid var(--dark);
+}
+
+::-webkit-scrollbar-track-piece:horizontal {
+    border-bottom: 0.125vw solid var(--dark);
+}
+
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-corner {
+    background-color: var(--dark);
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-button:hover,
+::-webkit-scrollbar-corner:hover {
+    background-color: var(--border);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    margin: 0.5rem;
+}
+
+h1, h1 > span {
+    font-size: 1.25rem;
+}
+
+h1.titleTitle {
+    height: 2rem;
+    font-size: 1.875rem;
+}
+
+h2 {
+    font-size: 1rem;
+}
+
+*::marker {
+    color: var(--border);
+}
+
+i, q, p, a, b, li, span, caption, nav, label, details, summary, kbd, th, td {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.8125rem;
+    color: var(--text);
+    margin: 0.5rem;
+}
+
+pre {
+    margin: 0.5rem;
+}
+
+span, i, s, b, q, label {
+    margin: 0;
+}
+
+label.block {
+    display: block;
+}
+
+a , span.emphasis{
+    margin: 0.5rem 0rem;
+    color: var(--accent);
+}
+
+a:hover {color: var(--accentLight);}
+a:focus {color: var(--accentDark);}
+
+:is(h1, h2, p, a, span).end {
+    text-align: end;
+}
+
+details summary::marker, li::marker {
+    font-family: 'Courier New', Courier, monospace;
+    content: "⠂ ";
+}
+
+details[open] summary::marker {
+    font-family: 'Courier New', Courier, monospace;
+    content: '⠇ ';
+}
+
+details summary {
+    margin-bottom: 0;
+}
+
+details[open] summary {
+    margin-bottom: 0.5rem;
+}
+
+ol, ul {
+    margin: 0rem 0.5rem;
+}
+
+li {
+    margin: 0rem 0.5rem;
+}
+
+q::before {
+    content: open-quote;
+}
+
+q::after {
+    content: close-quote;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+dialog {
+    background-color: var(--background);
+    border: 0.125rem solid var(--border);
+    min-width: 75%;
+    padding: 0;
+}
+
+dialog::backdrop {
+    background-color: var(--trans);
+}
+
+.blankDialog {
+    background-color: transparent;
+    border: none;
+}
+
+progress {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 1rem;
+    border: 0.125rem solid var(--border);
+    background-color: var(--background);
+}
+
+progress::-webkit-progress-bar {
+    background-color: var(--background);
+}
+
+progress::-webkit-progress-value {
+    background-color: var(--accent);
+}
+
+progress::-webkit-progress-value:hover {
+    background-color: var(--accentDark);
+}
+
+button {
+    border: 0.125rem solid var(--border);
+    height: 2rem;
+    background-color: var(--text);
+    color: var(--background);
+}
+
+button:hover {
+    background-color: var(--hover);
+}
+
+button > span {
+    color: var(--background);
+}
+
+button.wide {
+    width: calc(100% - 1rem);
+}
+
+button.all {
+    width: 100%;
+    margin: 0;
+    border: none;
+    border-top: 0.125rem solid var(--border);
+}
+
+button.currentButton {
+    background-color: var(--hover);
+}
+
+button.currentButton::before {
+    content: "[ ";
+}
+
+button.currentButton::after {
+    content: " ]";
+}
+
+img {
+    image-rendering: pixelated;
+    border: none;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.8125rem;
+}
+
+img.center, iframe.center, svg.center {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 50%;
+}
+
+hr {
+    border: 0.0625rem solid var(--border);
+}
+
+hr.soft {
+    border-color: var(--dark);
+}
+
+hr.narrow {
+    margin-right: 0.5rem;
+    margin-left: 0.5rem;
+}
+
+hr.end {margin-bottom: 0;}
+
+ul {
+    padding-left: 1rem;
+}
+
+li {
+    margin-left: 0;
+}
+
+.boxP {
+    margin: 0;
+    padding: 0.5rem;
+}
+
+.wideP {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.cabinCuriosity {
+    margin: 0.5rem;
+    padding: 0.5rem;
+}
+
+.cabinCuriosityObject {
+    width: 100%;
+}
+
+.distinction {
+    background-color: var(--blackSelect);
+}
+
+.noSelect {
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-user-select: none;
+}
+
+.background {
+    background-color: var(--background);
+}
+
+.warning {
+    color: var(--warning) !important;
+}
+
+.comment {
+    color: var(--green3);
+}
+
+.important {
+    color: var(--accent);
+}
+
+.small, .small > :is(span, i, s, b) {
+    color: var(--border);
+}
+
+.big {
+    color: var(--text) !important;
+}
+
+.underlined {
+    text-decoration: underline;
+}
+
+.center {
+    text-align: center;
+}
+
+.reverseText {
+    color: var(--background);
+}
+
+/*  */
+/*  */
+/*  */
+/*  */
+/*  */
+/* ^^^ old main.css*/
+/*  */
+/*  */
+/*  */
+/*  */
+/*  */
+/*  */
+/*  */
+
+#documentation {
+    display: grid;
+
+    grid-template-columns: 19rem 1fr;
+    grid-template-rows: 3rem 1fr;
+
+    --paperLight: #ede7db;
+    --paper: #e8e0d0;
+    --paperDark: #e5dcca;
+    --paperText: #181e25;
+
+    --marking: #bab3a680;
+    --markingDark: #c5bfb0;
+}
+
+#documentationTitle {
+    border-bottom: 0.125rem solid var(--border);
+
+    grid-column: 1 / -1;
+    grid-row: 1 / 2;
+}
+
+#documentationContent {
+    border-right: 0.125rem solid var(--border);
+    position: relative;
+
+    grid-column: 1 / 2;
+    grid-row: 2 / -1;
+}
+
+#documentationMainWindow {
+    grid-column: 2 / 3;
+    grid-row: 2 / -1;
+
+    counter-reset: page-number 0;
+}
+
+/** Note that we can use counter-increment in :before psuedo element **/
+#documentationMainWindow p.pageNumber:before {
+    counter-increment: page-number;
+    content: counter(page-number);
+}
+
+#documentationMainWindow * {
+    color: var(--paperText);
+}
+
+#documentationContentFixed {
+    position: sticky;
+
+    width: 19rem;
+    top: 0.5rem;
+}
+
+/* =========================================== =========================================== */
+
+.documentPage {
+    background-color: var(--paper);
+    border: none;
+    margin-top: 6.25mm;
+    margin-bottom: 6.25mm;
+
+    position: relative;
+}
+
+.ISO-A0      {width: 841mm; height: 1189mm; padding: 84mm;}
+.ISO-A1      {width: 594mm; height:  841mm; padding: 59mm;}
+.ISO-A2      {width: 420mm; height:  594mm; padding: 42mm;}
+.ISO-A3      {width: 297mm; height:  420mm; padding: 30mm;}
+.ISO-A4      {width: 210mm; height:  297mm; padding: 21mm;}
+.ISO-A5      {width: 148mm; height:  210mm; padding: 15mm;}
+.ISO-A6      {width: 105mm; height:  148mm; padding: 11mm;}
+.ISO-A7      {width:  74mm; height:  105mm; padding:  7mm;}
+.ISO-A8      {width:  52mm; height:   74mm; padding:  5mm;}
+.ISO-A9      {width:  37mm; height:   52mm; padding:  4mm;}
+.ISO-A10     {width:  26mm; height:   37mm; padding:  3mm;}
+
+.ISO-A0-rot  {width: 1189mm; height: 841mm; padding: 84mm;  writing-mode: vertical-rl;}
+.ISO-A1-rot  {width:  841mm; height: 594mm; padding: 59mm;  writing-mode: vertical-rl;}
+.ISO-A2-rot  {width:  594mm; height: 420mm; padding: 42mm;  writing-mode: vertical-rl;}
+.ISO-A3-rot  {width:  420mm; height: 297mm; padding: 30mm;  writing-mode: vertical-rl;}
+.ISO-A4-rot  {width:  297mm; height: 210mm; padding: 21mm;  writing-mode: vertical-rl;}
+.ISO-A5-rot  {width:  210mm; height: 148mm; padding: 15mm;  writing-mode: vertical-rl;}
+.ISO-A6-rot  {width:  148mm; height: 105mm; padding: 11mm;  writing-mode: vertical-rl;}
+.ISO-A7-rot  {width:  105mm; height:  74mm; padding:  7mm;  writing-mode: vertical-rl;}
+.ISO-A8-rot  {width:   74mm; height:  52mm; padding:  5mm;  writing-mode: vertical-rl;}
+.ISO-A9-rot  {width:   52mm; height:  37mm; padding:  4mm;  writing-mode: vertical-rl;}
+.ISO-A10-rot {width:   37mm; height:  26mm; padding:  3mm;  writing-mode: vertical-rl;}
+
+/* =========================================== DOCUMENT STYLES =========================================== */
+
+.bot {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.lef {
+    position: absolute;
+    bottom: 50%;
+    left: 2rem;
+    transform: translateX(-50%);
+}
+
+.centerDiv {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.documentPage h1 {font-size: 20mm;}
+.documentPage h2 {font-size: 15mm;}
+.documentPage h3 {font-size: 10mm;}
+.documentPage h4 {font-size: 7.5mm;}
+.documentPage h5 {font-size: 6mm;}
+.documentPage h6 {font-size: 5mm;}
+
+.documentPage :is(h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+}
+
+.documentPage p {
+    margin: 5mm 0;
+}
+
+.documentPage :is(p, b, mark, a, u, s, i, blockquote, q, ul, ol, li, dl, dt, dd, tr, td, th, caption, ruby) {
+    font-size: 4mm;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--paperText);
+}
+
+.documentPage :is(code, pre) {
+    font-size: 4mm;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 600;
+    color: var(--paperText);
+}
+
+.documentPage :is(sup, sub) {
+    font-size: 3mm;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--paperText);
+}
+
+.documentPage :is(rp, rt) {
+    font-size: 2.5mm;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--paperText);
+}
+
+.documentPage :is(b, caption, th) {
+    font-weight: 700;
+}
+
+.documentPage :is(mark, caption) {
+    background-color: var(--marking);
+}
+
+.documentPage caption {
+    padding: 3mm;
+    margin: 0;
+    
+    border: 0.2mm solid var(--paperText);
+    border-bottom: none;
+}
+
+.documentPage :is(pre, dd, figure) {
+    margin: 3mm 5mm;
+}
+
+.documentPage :is(ul, ol) {
+    margin: 0;
+    padding: 0 10mm;
+}
+
+.documentPage blockquote {
+    padding: 3mm 0 0 5mm;
+    margin: 3mm 0 3mm;
+    border-left: 0.2mm solid var(--paperText);
+}
+
+.documentPage div {
+    padding: 0 5mm;
+}
+
+.documentPage li::marker {
+    content: normal;
+    font-size: 4mm;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 600;
+}
+
+.documentPage table {
+    border-collapse: collapse;
+    width: auto;
+
+    border: 0.2mm solid var(--paperText);
+}
+
+.documentPage :is(td, th) {
+    min-width: 50mm;
+    padding: 2.5mm;
+}
+
+/* CENTER */
+.documentPage table.center {
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.documentPage :is(h1, h2, h3, h4, h5, h6, p, pre, dl, dt, dd, tr, td, th, caption, ruby).center {
+    text-align: center;
+}
+
+.documentPage blockquote.center {
+    padding: 3mm 5mm;
+    margin: 3mm 0;
+    border: none;
+    text-align: center;
+}
+
+/* END */
+.documentPage table.end {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.documentPage :is(h1, h2, h3, h4, h5, h6, p, pre, dl, dt, dd, tr, td, th, caption, ruby).end {
+    text-align: end;
+}
+
+.documentPage blockquote.end {
+    padding: 3mm 5mm 3mm 0;
+    margin: 3mm 0 3mm 0;
+    border: none;
+    border-right: 0.2mm solid var(--paperText);
+    text-align: end;
+}

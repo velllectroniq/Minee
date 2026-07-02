@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="documentTitle">Minee</title>
+
+    <link type="image/x-icon"   rel="icon"          href="images/fav.svg">
+    <link type="text/css"       rel="stylesheet"    href="styles/main.css">
+
+    <script defer src="javascripts/game.js"></script>
+    <script defer src="javascripts/map.js"></script>
+    <script defer src="javascripts/manufacturing.js"></script>
+    <script defer src="javascripts/r&r.js"></script>
+    <script defer src="javascripts/drills.js"></script>
+    <script defer src="javascripts/weapons.js"></script>
+    <script defer src="javascripts/research.js"></script>
+    <script defer src="javascripts/orbitalConveyor.js"></script>
+
+    <!-- DATA (just constants, really) -->
+    <script defer src="javascripts/data/conversations.js"></script>
+</head>
+<body class="background">
+
+<main>
+
+<datalist id="datalistForDefaultRangedInputs">
+    <option value="0" label="0"></option>
+    <option value="1" label="1"></option>
+    <option value="2" label="2"></option>
+    <option value="3" label="3"></option>
+    <option value="4" label="4"></option>
+    <option value="5" label="5"></option>
+    <option value="6" label="6"></option>
+    <option value="7" label="7"></option>
+</datalist>
+
+<div id="dialogs">
+    <dialog id="pauseMenu">
+        <h1 class="underlined" onclick="pauseGame()">Minee Paused</h1>
+        <p class="small">The Minee is in stationary mode, all processes halted.</p>
+        <hr class="end">
+        <div class="flex">
+            <button autofocus class="horizontalButton currentButton" id="optionsPauseButton" onclick="displayPauseTab('options')" title="O">Options</button>
+            <button class="horizontalButton" id="statisticsPauseButton" onclick="displayPauseTab('statistics')" title="S">Statistics</button>
+            <button class="horizontalButton" id="infoPauseButton" onclick="displayPauseTab('info')" title="I">Info</button>
+        </div>
+        <div id="pauseMenuTabs">
+            <div id="optionsPauseTab">
+                <hr class="beginning"><h1 class="underlined">Options</h1><hr>
+                <details open>
+                    <summary><b class="underlined">Main Options</b></summary>
+                    <hr class="soft">
+                    <p>
+                        <label class="block" for="optionCheckHumour1"><input id="optionCheckHumour1" type="checkbox">Humour I</label>
+                        <label class="block" for="optionCheckHumour2"><input id="optionCheckHumour2" type="checkbox" class="one">Humour II</label>
+                        <label class="block" for="optionCheckHumour3"><input id="optionCheckHumour3" type="checkbox" class="yes">Humour III</label>
+                        <label class="block" for="optionCheckHumour4"><input id="optionCheckHumour4" type="checkbox" class="true">Humour IV</label>
+                        <label class="block" for="optionCheckHumour5"><input id="optionCheckHumour5" type="checkbox" class="t">Humour V</label>
+                        <label class="flex flexGap flexLabel">
+                            <span class="emphasis">[ 0 ]</span>
+                            <input id="optionRangeHumour" type="range" min="0" step="1" max="7" list="datalistForDefaultRangedInputs">
+                            <span>Humour Intensity</span>
+                        </label>
+                    </p>
+                </details>
+                <hr>
+                <details open>
+                    <summary><b class="underlined">DEBUG</b></summary>
+                    <hr class="soft">
+                    <p>
+                        <label class="block" for="optionCheckEnableDEBUG">
+                            <input id="optionCheckEnableDEBUG" type="checkbox" onclick="Settings.autoUpdateSettings()">
+                            DEBUG Mode <span class="small">[Intended for developers, we chose to leave it in]</span><br></label>
+                    </p>
+                </details>
+            </div>
+
+            <div id="statisticsPauseTab" class="blank">
+                <hr class="beginning"><h1 class="underlined">Statistics</h1><hr>
+                <div class="tab">
+                    <p>You made 0 meaningful progress towards anything</p>
+                </div>
+            </div>
+
+            <div id="infoPauseTab" class="blank">
+                <hr class="beginning"><h1 class="underlined">Info</h1><hr>
+                <div>
+                    <p class="small">The Game was tested on Google's Chrome browser, and it is recommended to play it there as well.</p>
+                    <p class="small">The Game you are playing is set in the fictional universe called <span class="big">Ωmniverse</span>.<br>
+                        And while it would be fun (and certainly interesting) to try to fit every single save of yours into the Ωmniverses explicit history,<br>
+                        it is assumed that each save that you have and every action that you take within its bounds is contributing to another timeline,<br>
+                        and that there is only one true history of the person you incarnate and the planet that you explore.</p>
+                    <p class="small">This Game was made by <span class="big"><a href="https://github.com/velllectroniq">XaVery and JeFF</a></span>.<br>Thank you for playing.</p>
+                </div>
+            </div>
+
+        </div>
+        <hr class="beginning end">
+        <p class="center small distinction boxP" id="pauseMenuTicker" title=""></p>
+    </dialog>
+
+    <dialog id="drillChangeName">
+        <h1 class="underlined" onclick="Drills.changeNameConfirm()">Change Name</h1><hr>
+        <p class="small center">Change <b id="drillChangeNamePrevious" class="underlined"></b> to
+            <input autofocus type="text" id="drillChangeNameInput"></p>
+        <hr class="end">
+        <div class="flex">
+            <button class="horizontalButton" onclick="Drills.changeNameConfirm()">Confirm</button>
+        </div>
+    </dialog>
+
+    <dialog id="documentationOpenConfirmation">
+        <h1 class="underlined" onclick="openDocuments()">Confirm reaching for the Documentation</h1><hr>
+        <p class="small">
+            WARNING: Before reaching for the documentation, try the following:
+            <ul>
+                <li>Using common sense</li>
+                <li><i>Actually</i> using common sense</li>
+                <li>Using common sense properly</li>
+            </ul>
+        </p>
+        <hr class="end">
+        <div class="flex">
+            <button class="horizontalButton" onclick="openDocumentation(); openDocuments()" title="[a quiet voice from the inside of your head] do not do that...">Confirm reaching for the Documentation</button>
+            <button class="horizontalButton" onclick="openDocumentation(true); openDocuments()" title="[a quiet voice from the inside of your head] ...What did I say?">Confirm surrounding yourself with the Documentation</button>
+        </div>
+        <hr class="beginning end">
+        <button autofocus class="horizontalButton longButton" onclick="openDocuments()" title="[a quiet voice from the inside of your head] Hell yeah.">Don't open Documentation</button>
+    </dialog>
+
+    <dialog id="cabinCuriositiesTakeALook">
+        <h1 class="underlined" id="cabinCuriositiesTitle" onclick="Curiosities.showObject(false)"></h1>
+        <p class="small" id="cabinCuriositiesDescription"></p><hr>
+        <img id="cabinCuriositiesImg">
+    </dialog>
+
+    <dialog id="orbitalConnectionConfirmation">
+        <h1 class="underlined" id="orbitalConnectionConfirmationTitle" onclick="orbitalConveyor.denyConnection()">Confirm linking to a Conveyor of the Orbital Cannon</h1>
+        <p class="small">Express your opinion about the next Linkage</p>
+        <hr>
+        <p>
+            <span class="small">Conveyor #</span><span id="conveyorID"></span> <span class="small">(alias: <span id="conveyorAlias" class="big"></span>)<br>
+            Conveyor operator: <span id="conveyorOperator" class="big"></span> (alias: <span id="conveyorOperatorAlias" class="big"></span>)<br>
+            Position:</span> [N <span id="conveyorPositionNorth"></span>km, S <span id="conveyorPositionEast"></span>km]
+        </p>
+
+        <hr class="end">
+        <div class="flex flexCols">
+            <div class="column2">
+                <h2>About Accepting:</h2>
+                <p>Accepting the connection will show the Colony, that you are worth your value.<br>
+                    (Which can make it more likely for you to recieve rewards for your devotion to the Colony.)</p>
+            </div>
+            <div class="column2">
+                <h2>About Denying:</h2>
+                <p>Denying the connection is your Right, and there is no obligation of connecting.<br>
+                    Doing so will provide no benefits, but do no harm.</p>
+            </div>
+        </div>
+        <hr class="beginning end">
+        <div class="flex">
+            <button class="horizontalButton" onclick="orbitalConveyor.acceptConnection()" title="Accept Conveyor Linkage">Accept Connection</button>
+            <button autofocus class="horizontalButton" onclick="orbitalConveyor.denyConnection()" title="Deny Conveyor Linkage">Deny Connection</button>
+        </div>
+        <hr class="beginning end">
+        <p class="small center distinction boxP">Remember that you should work in your own pace. Don't rush things you are not sure of.</p>
+    </dialog>
+
+    <dialog id="waitDialog">
+        <div class="verticalCenterDiv">
+            <h1 id="waitingDialogText" class="center reverseText"></h1>
+            <p class="small center">[<span id="waitingDialogSeconds">5</span>]</p>
+        </div>
+    </dialog>
+
+    <dialog id="orbitalConveyorLinkages" class="blankDialog">
+        <div id="orbitalConveyorLinkagesDialogGrid">
+            <div class="background flexGrow border">
+                <h1 class="underlined" id="orbitalConnectionConfirmationTitle">Conveyor Linkage</h1>
+                <p class="small">Minee is linked to the Conveyor of the Orbital Cannon</p>
+                <hr class="end">
+                <div id="orbitalConveyorTabButtons" class="flex">
+                    <button autofocus id="buttonOCColonyTrust" class="horizontalButton currentButton" onclick="orbitalConveyor.displayTab('ColonyTrust')">Colony</button>
+                    <button id="buttonOCCharacterInfo" class="horizontalButton" onclick="orbitalConveyor.displayTab('CharacterInfo')">Conveyor Operator</button>
+                </div>
+                <div id="orbitalConveyorTabs">
+                    <div id="tabOCColonyTrust">
+                        <hr class="beginning end">
+                        <h2>Colony's Resource Demand</h2>
+                        <hr>
+                        <div id="colonyDemands" class="flex recipeFlex"></div>
+                        <hr class="end">
+                        <div id="colonyTrustGrid">
+                            <!-- Colony Trust (levelling and ranks, which give you bonuses (additional upgrades?))-->
+                            <p class="end"><label for="colonyTrustProgress">Colony Trust:</label></p>
+                            <progress value="0" max="4" title="Colony Trust: 0 / 4" id="colonyTrustProgress"></progress>
+                            <p><label for="colonyTrustProgress">
+                                L<span id="colonyTrustLevel">0</span>: <span id="colonyTrustAmount">0</span>/<span id="colonyTrustMax">4</span></label></p>
+                        </div>
+                        <hr class="end beginning">
+                        <p id="colonySlogan" class="small center distinction boxP">The Colony Trusts You</p>
+                    </div>
+                    <div id="tabOCCharacterInfo" class="blank">
+                        <hr class="beginning end">
+                        <!-- Make it look like dossier (?) -->
+                        <h2 id="OCOname">Joheses MacFie</h2>
+                    </div>
+                </div>
+            </div>
+            <div id="orbitalConveyorLinkagesDialogues">
+                <div id="orbitalDialoguesFrame">
+                    <div id="orbitalDialoguesActual"></div>
+                    <div id="orbitalDialoguesButtons" class="dialogueOptions blank"></div>
+                </div>
+                <img id="orbitalConveyorLinkagesOperatorImg" src="" alt="Conveyor Operator's Picture" class="border" onclick="orbitalConveyor.dialogueForward()">
+            </div>
+        </div>
+    </dialog>
+</div>
+
+<div id="windows">
+    <div id="time">
+        <button id="timeButton" onclick="displayTab('time')" title="Time / Calendar [']">
+            <span id="weekCard" class="big">00:00</span><br>
+            <span id="timeCard" class="small">00:00</span>
+        </button>
+    </div>
+
+    <div id="title">
+        <h1 class="titleTitle">Minee Z72</h1>
+    </div>
+
+    <div id="sideButtons" class="flex">
+        <div>
+            <button class="squareButton mainSeqButtons" id="extractionButton" onclick="displayTab('extraction')" title="Extraction / Drills [e]">E</button>
+            <button class="squareButton mainSeqButtons" id="resourcesButton" onclick="displayTab('resources')" title="Resources / Recipes [r]">R</button>
+            <button class="squareButton mainSeqButtons" id="positionButton" onclick="displayTab('position')" title="Position / Coordinates [c]">P</button>
+            <button class="squareButton mainSeqButtons" id="generatorButton" onclick="displayTab('generator')" title="Generator / Power [g]">G</button>
+            <button class="squareButton mainSeqButtons" id="researchButton" onclick="displayTab('research')" title="Research / Development [d]">R</button>
+        </div>
+
+        <div class="flexBottom">
+            <button class="squareButton bottomButtons" id="documentationButton" onclick="openDocuments()" title="Documentation / Manual [m]">D</button>
+            <button class="squareButton bottomButtons" id="houseButton" onclick="displayTab('house')" title="Cabin / House [h]">H</button>
+            <button class="squareButton bottomButtons" id="pauseButton" onclick="pauseGame()" title="Pause [Esc]">&equiv;</button>
+        </div>
+    </div>
+
+    <div id="rooms">
+        <div id="timeRoom" class="blank">
+            <h1 class="underlined">Timekeeping</h1><hr class="end">
+            <div id="timekeepingArea">
+                <p class="small">Current time:<br><span class="big">
+                    E<span id="timekeepingEpoch">52432215361</span>s</span><br>(Synced with the Group's Timekeeper)</p>
+                <p class="small">Minutes since Minee startup: <span id="timekeepingMinutesSinceStart" class="big">0</span></p>
+            </div>
+            <hr>
+            <div id="timeToOrbitalConnection">
+                <p class="small">Time to next Orbital Connection: <span class="big" id="timeToOrbitalConnectionTime">12480</span><span class="big">min</span></p>
+            </div>
+            <div class="DEBUG">
+                <hr class="end">
+                <button class="squareButton" onclick="orbitalConveyor.offerConnection()">[DEBUG] Force Connection</button>
+                <hr class="beginning">
+            </div>
+        </div>
+
+        <div id="brushingRoom" class="blank">
+            <h1 class="underlined">Brushing</h1><hr class="end">
+            <p class="small">Seabed type: <span id="brushingSandType" class="big"></span></p>
+            <details>
+                <summary>Expected Resource Distribution:</summary>
+            </details>
+            <div id="brushingArea"></div>
+        </div>
+
+        <div id="storageRoom" class="blank">
+            <h1 class="underlined">Storage</h1><hr class="end">
+            <div id="storageArea"></div>
+        </div>
+
+        <div id="positionRoom" class="blank">
+            <h1 class="underlined">Position</h1><hr class="end">
+            <div id="positionArea">
+                <p class="small">
+                    Zone: <span class="big" id="mineeZone"></span><br>
+                    Tile: <span class="big">[<span id="mineePositionTileX"></span>, <span id="mineePositionTileY"></span>]</span><br>
+                    Estimated Abbyssal Biome: <span id="mineeTileBiome" class="big"></span><br>
+                    Coordinates: <span class="big">[<span id="mineePositionX"></span>, <span id="mineePositionY"></span>]</span><br><br>
+                    Angle: <span id="mineeAngle" class="big"></span>rad<br>Set Angle Change: <span class="big" id="mineeAngleChange"></span>rad
+                </p><hr class="end">
+                <div class="flex">
+                    <button class="horizontalButton" title="Turn lefter"    onclick="Zone.setAngle(-0.05, true)">&lt;&lt;</button>
+                    <button class="horizontalButton" title="Turn left"      onclick="Zone.setAngle(-0.004, false)">&lt;</button>
+                    <button class="horizontalButton" title="Stop turning"   onclick="Zone.setAngle(0, true)">0</button>
+                    <button class="horizontalButton" title="Turn right"     onclick="Zone.setAngle(0.004, false)">&gt;</button>
+                    <button class="horizontalButton" title="Turn righter"   onclick="Zone.setAngle(0.05, true)">&gt;&gt;</button>
+                </div><hr class="beginning">
+                <p class="small">
+                    Slowdown: <span id="mineeSlowdown" class="big"></span>% (<span id="mineeVelocityTotal"></span>)<br>
+                </p><hr class="end">
+                <div class="flex">
+                    <button id="mineeStoppedButton" class="horizontalButton" title="Stop the Minee" onclick="Zone.stopMinee()">Stop</button>
+                </div><hr class="beginning">
+            </div>
+        </div>
+
+        <div id="weaponsRoom" class="blank">
+            <h1 class="underlined">Target</h1><hr class="end">
+            <div id="targetArea"></div>
+            <hr class="beginning">
+            <h1 class="underlined">Weapons Available</h1><hr class="end">
+            <div id="weaponsArea" class="flex recipeFlex"></div><hr>
+        </div>
+
+        <div id="switchboardRoom" class="blank">
+            <h1 class="underlined">Switchboard</h1><hr class="end">
+            <div id="switchboardArea">
+                <p class="small">Power accumulated: <span class="big" id="switchboardPower">0</span>J</p>
+            </div>
+        </div>
+
+        <div id="researchRoom" class="blank">
+            <h1 class="underlined">Research Tree</h1><hr class="end">
+            <div id="researchArea">
+                <p class="small"></p>
+            </div>
+            <p>
+                The Minee is imperfect.
+            </p>
+        </div>
+
+        <div id="shelvesRoom" class="blank">
+            <h1 class="underlined">Minee's Map</h1><hr class="end">
+            <div id="mineeRoomMapHolder">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" id="mineeRoomMap" viewBox="256 0 512 1024">
+                    <path id="minee" class="SVGcolorBorder"
+                        d="M 540 12 H 547 V 235 H 597 V 242 H 669
+                        L 724 637
+                        V 640
+                        L 717 654
+                        V 857 H 710 V 899 H 720 V 913 H 717 V 915 H 724 V 918 H 714 V 926 H 699 V 918 H 696 V 945
+                        H 699 V 952 H 697 V 955 H 695 V 1012 H 689 V 955 H 687 V 952 H 683 V 955 H 681 V 1012 H 675 V 955 H 673 V 952 H 669 V 955 H 667 V 1012 H 661 V 955 H 659 V 952 H 655 V 955 H 653 V 1012 H 647 V 955 H 645 V 952 H 643 V 945 H 646
+                        V 926
+                        L 628 962
+                        H 621 V 967 H 625 V 968 H 632 V 970 H 634 V 980 H 632 V 982 H 530 V 980 H 528 V 970 H 530 V 968 H 537 V 967 H 541
+                        V 963 H 533 V 953 H 519 V 961 H 515 V 964 H 522 V 978 H 520 V 980
+
+                        h -1 v 2 h -1 v -2 h -2
+                        v 2 h -1 v -2 h -3
+                        v 2 h -1 v -2 h -2
+                        v 2 h -1 v -2 h -3
+                        v 2 h -1 v -2 h -2
+                        v 2 h -1 v -2 h -3
+                        v 2 h -1 v -2 h -2
+                        v 2 h -1 v -2 h -3
+                        v 2 h -1 v -2 h -2
+                        v 2 h -1 v -2 h -3
+                        v 2 h -1 v -2 h -2
+                        v 2 h -1 v -2 h -3
+                        v 2 h -1 v -2 h -2
+                        v 2 h -1 v -2 h -3
+                        v 2 h -1 v -2
+
+                        H 468 V 978 H 466 V 975 H 456 V 934 H 452 V 927 H 449 V 924 H 442 V 922 H 440 V 916 H 301 V 917 H 300 V 915 H 440 V 912 H 442 V 899 H 455 V 906 H 516 V 892 H 533 V 885 H 562
+                        L 579 802
+                        L 560 800
+                        V 798 H 559
+                        L 576 716
+                        L 596 719
+                        L 601 694
+                        H 582
+                        L 555 640
+                        V 637 H 541 V 574 H 526 V 245 H 537 V 235 H 540
+                        Z">
+                    </path>
+
+                    <path id="Antennae" class="SVGcolorDark SVGhoverable" onclick="displayTab('position')"
+                        d="M 540 12 H 547 V 235 H 597 V 242 H 554 V 245 H 537 V 235 H 540 Z">
+                        <title>Antennae</title>
+                    </path>
+
+                    <path id="drills" class="SVGcolorDark SVGhoverable" onclick="displayTab('extraction')"
+                        d="M 646 899 H 696 V 945 H 699 V 952 H 697 V 955 H 695 V 1012 H 689 V 955 H 687 V 952 H 683 V 955 H 681 V 1012 H 675 V 955 H 673 V 952 H 669 V 955 H 667 V 1012 H 661 V 955 H 659 V 952 H 655 V 955 H 653 V 1012 H 647 V 955 H 645 V 952 H 643 V 945 H 646 Z">
+                        <title>Drills</title>
+                    </path>
+
+                    <path id="brush" class="SVGcolorDark SVGhoverable" onclick="displayTab('extraction')"
+                        d="M 469 950 H 519 V 961 H 515 V 964 H 522 V 978 H 520 V 980
+
+                        h -1 v 2 h -1 v -2 h -2
+                        v 2 h -1 v -2 h -3
+                        v 2 h -1 v -2 h -2
+                        v 2 h -1 v -2 h -3
+                        v 2 h -1 v -2 h -2
+                        v 2 h -1 v -2 h -3
+                        v 2 h -1 v -2 h -2
+                        v 2 h -1 v -2 h -3
+                        v 2 h -1 v -2 h -2
+                        v 2 h -1 v -2 h -3
+                        v 2 h -1 v -2 h -2
+                        v 2 h -1 v -2 h -3
+                        v 2 h -1 v -2 h -2
+                        v 2 h -1 v -2 h -3
+                        v 2 h -1 v -2
+
+                        H 468 V 978 H 466 V 964 H 473 V 961 H 469 Z">
+                        <title>Brush</title>
+                    </path>
+
+                    <!-- <path id="resourceIntake" class="SVGcolorDark SVGhoverable" onclick="displayTab('extraction')"
+                        d="M 442 899 H 455 V 906 H 449 V 924 H 442 V 922 H 440 V 916 H 301 V 917 H 300 V 915 H 440 V 912 H 442 Z">
+                        <title>Resource Intake</title>
+                    </path> -->
+
+                    <path id="resourceStorage" class="SVGcolorDark SVGhoverable" onclick="displayTab('resources')"
+                        d="M 526 245 H 554 V 242 H 669
+                        L 724 637
+                        V 640
+                        L 698 693
+                        L 697 694
+                        H 582
+                        L 581 693
+                        L 555 641
+                        V 637 H 541 V 574 H 526 Z">
+                        <title>Resource Storage</title>
+                    </path>
+
+                    <!-- <path id="resourceOutput" class="SVGcolorDark SVGhoverable" onclick="displayTab('')"
+                        d="M 673 272 H 680 V 270 H 694
+                        L 708 378
+                        V 381 H 701 V 383 H 688 Z">
+                        <title>Resource Output</title>
+                    </path> -->
+
+                    <path id="tracks" class="SVGcolorDark SVGhoverable" onclick="displayTab('position')"
+                        d="M 544 955 H 618 V 963 H 621 V 967 H 625 V 968 H 632
+                        l 2 2
+                        V 980 l -2 2
+                        H 530 l -2 -2
+                        V 970 l 2 -2
+                        H 537 V 967 H 541 V 963 H 544 Z">
+                        <title>Tracks</title>
+                    </path>
+
+                    <path id="weapons" class="SVGcolorDark SVGhoverable" onclick="displayTab('position')"
+                        d="M 717 654 V 857 H 664 V 768 H 629 V 694 H 697
+                        L 698 693 Z">
+                        <title>Weapons</title>
+                    </path>
+
+                    <path id="research" class="SVGcolorDark SVGhoverable" onclick="displayTab('research')"
+                        d="M 533 885 H 562 V 906 H 516 V 892 H 533 Z">
+                        <title>Research</title>
+                    </path>
+
+                    <!-- <path id="farm" class="SVGcolorDark SVGhoverable" onclick="displayTab('')"
+                        d="M 576 716 L 596 719 L 579 802 L 560 800 L 559 798 Z">
+                        <title>Farm</title>
+                    </path> -->
+
+                    <path id="generator" class="SVGcolorDark SVGhoverable" onclick="displayTab('generator')"
+                        d="M 533 934 H 604 V 955 H 544 V 963 H 533 Z">
+                        <title>Generator</title>
+                    </path>
+
+                    <path id="radar" class="SVGcolorDark SVGhoverable" onclick="displayTab('position')"
+                        d="M 456 934 H 477 V 950 H 469 V 961 H 473 V 964 H 466 V 975 H 456 Z">
+                        <title>Radar</title>
+                    </path>
+
+                    <path id="house" class="SVGcolorDark SVGhoverable"
+                        d="M 696 899 H 720 V 913 H 717 V 915 H 724 V 918 H 714 V 926 H 699 V 918 H 696 Z">
+                        <title>House</title>
+                    </path>
+                </svg>
+            </div>
+            <hr>
+            <h1 class="underlined">Cabin Shelves</h1><hr class="end">
+            <div class="cabinCuriosity selectiveDiv" onclick="Curiosities.showObject('Calendar')">
+                <img class="cabinCuriosityObject center" src="images/curiosities/calendar.svg" title="Calendar">
+            </div>
+            <div class="cabinCuriosity selectiveDiv" onclick="Curiosities.showObject('ChekhovsGun')" >
+                <img class="cabinCuriosityObject center" src="images/curiosities/chekhovsGun.svg" title="Chekhov's gun">
+            </div>
+            <div class="cabinCuriosity selectiveDiv" onclick="Curiosities.showObject('FreudianSlip')" >
+                <img class="cabinCuriosityObject center" src="images/curiosities/freudianSlip.svg" title="Freudian Slip (of paper)">
+            </div>
+            <div class="cabinCuriosity selectiveDiv" onclick="Curiosities.showObject('Playing Card')" >
+                <img class="cabinCuriosityObject center" src="images/curiosities/playingCard.svg" title="Playing Card">
+            </div>
+            <!-- A cassette, maybe? -->
+        </div>
+
+    </div>
+
+    <!-- //////////////////////////////////////////////////////////////////// -->
+    <!-- //////////////////////////////////////////////////////////////////// -->
+    <!-- //////////////////////////////////////////////////////////////////// -->
+
+    <div id="mainWindow">
+        <div id="emptyWindow">
+            <p class="small center">&lt;insert gameplay here&gt;&lt;/insert&gt;</p>
+            <div class="allCenterDiv centerDiv">
+                <p class="center noSelect"><span class="smallTitle">Z72</span></p>
+            </div>
+        </div>
+
+        <div id="timeWindow" class="blank">
+            <h1 class="end underlined">System Map</h1><hr>
+            <div id="systemArea" class="relative background mainAreaWindow border">
+                <p class="small noSelect">PF68b76102 captured by the DSO<br> <!-- DSO = Deep Space Observatory -->
+                    Description added by the Central SFN Retransmitter Station</p>
+                <!-- cameraSetup:secondCamera(times92) relativeRotation:inRad filtersList:[noBlur, noStars] -->
+                <p id="systemDSOinfo" class="small noSelect">PF68b76102_DSO . c : 2cam(92) . r : 1e-16 . f : nBlur : nStar .</p>
+                <div id="systemObjectsArea">
+                    <div id="starSystemStarContainerPuff68b" class="starContainer selectiveDiv" onclick="Time.showPlanet('Star')">
+                        <div id="starSystemStarPuff68b" class="star"></div>
+                    </div>
+                    <div id="starSystemPlanetContainerPuffie" class="planetContainer selectiveDiv" onclick="Time.showPlanet('Puffie')">
+                        <div id="starSystemPlanetPuffie" class="planet"></div>
+                    </div>
+                    <div id="starSystemPlanetContainerPuffy"  class="planetContainer selectiveDiv" onclick="Time.showPlanet('Puffy')">
+                        <div id="starSystemPlanetPuffy" class="planet"></div>
+                    </div>
+                    <div id="starSystemPlanetContainerPuffly" class="planetContainer selectiveDiv" onclick="Time.showPlanet('Puffly')">
+                        <div id="starSystemPlanetPuffly" class="planet"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="drillingWindow" class="blank">
+            <h1 class="underlined end">Drilling</h1><hr>
+            <div id="drillingArea" class="relative">
+                <div id="drillingDrill" class="mainAreaWindow">
+                    <table id="drillingTable">
+                        <tbody id="drillingTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <hr class="end">
+        </div>
+
+        <div id="processingWindow" class="blank">
+            <h1 class="underlined end"><span class="comment underlined">[ALL PROCESSES TO BE REWORKED]</span> Manufacturing</h1>
+            <div id="manufacturingArea">
+                <div id="manufacturingAreaFarmTitle" class="blank">
+                    <hr><details open>
+                        <summary><b class="underlined">Farm</b></summary><hr class="soft">
+                        <div class="flex recipeFlex" id="manufacturingAreaFarm"></div>
+                    </details>
+                </div>
+                <div id="manufacturingAreaForgeTitle" class="blank">
+                    <hr><details open>
+                        <summary><b class="underlined">Forge</b></summary><hr class="soft">
+                        <div class="flex recipeFlex" id="manufacturingAreaForge"></div>
+                    </details>
+                </div>
+                <div id="manufacturingAreaAssemblyTitle" class="blank">
+                    <hr><details open>
+                        <summary><b class="underlined">Assembly</b></summary><hr class="soft">
+                        <div class="flex recipeFlex" id="manufacturingAreaAssembly"></div>
+                    </details>
+                </div>
+                <div id="manufacturingAreaLaboratoryTitle" class="blank">
+                    <hr><details open>
+                        <summary><b class="underlined">Laboratory</b></summary><hr class="soft">
+                        <div class="flex recipeFlex" id="manufacturingAreaLaboratory"></div>
+                    </details>
+                </div>
+                <div id="manufacturingAreaCleanroomTitle" class="blank">
+                    <hr><details open>
+                        <summary><b class="underlined">Cleanroom</b></summary><hr class="soft">
+                        <div class="flex recipeFlex" id="manufacturingAreaCleanroom"></div>
+                    </details>
+                </div>
+                <div id="manufacturingAreaReactorTitle" class="blank">
+                    <hr><details open>
+                        <summary><b class="underlined">Reactor</b></summary><hr class="soft">
+                        <div class="flex recipeFlex" id="manufacturingAreaReactor"></div>
+                    </details>
+                </div>
+            </div>
+            <hr class="end">
+        </div>
+
+        <div id="positionWindow" class="blank">
+            <h1 class="end">Tile Map: <span class="underlined" id="mapPerspective">Satellite</span></h1><hr>
+            <div id="tileMapBuffer" class="timeOfDay0 mainAreaWindow noSelect border" onclick="Zone.setTarget('no'); displayRoom('position'); event.stopPropagation()">
+                <div id="tileMap" class="relative background" onclick="Zone.setTarget('point', event); event.stopPropagation()">
+                    <div id="mineeMapMineeRange" style="top: 50%; left: 50%" title="Minee's Weapon's Range" class="blank"></div>
+                    <div id="mineeMapMineeTarget" style="top: 50%; left: 50%" title="Minee's Main Target" class="blank"></div>
+                    <div id="tileMapEnemies"></div>
+                    <div id="mineeMapMinee" onclick="Zone.setTarget('no'); displayRoom('position'); event.stopPropagation()" style="top: 50%; left: 50%" title="Minee">
+                        <div id="mineeMapMineeArea"></div>
+                        <img id="mineeMapMineeImage" src="images/mineeTop.svg">
+                    </div>
+                </div>
+            </div>
+            <hr class="end">
+        </div>
+
+        <div id="generatorWindow" class="blank">
+            <h1 class="end underlined">Generator</h1><hr>
+            <!-- TODO -->
+
+        </div>
+ 
+        <div id="researchWindow" class="blank">
+            <div id="researchTiles" class="relative noSelect"></div>
+        </div>
+ 
+        <div id="houseWindow" class="blank">
+            <h1 class="end underlined">Your Cabin</h1><hr>
+            <div id="houseBuffer" class="mainAreaWindow noSelect">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="64" height="128" viewBox="0 0 128 128">
+                    <rect x="0"  y="0"  width="128" height="128" class="SVGcolorBackground"></rect>
+                    <rect x="0"  y="0"  width="32"  height="16" class="SVGcolorBorder"></rect>
+                    <rect x="32" y="0"  width="32"  height="16" class="SVGcolorBorderSelect"></rect>
+                    <rect x="0"  y="16" width="32"  height="16" class="SVGcolorDark"></rect>
+                    <rect x="32" y="16" width="32"  height="16" class="SVGcolorBlackSelect"></rect>
+                    <rect x="0"  y="32" width="32"  height="16" class="SVGcolorText"></rect>
+                    <rect x="32" y="32" width="32"  height="16" class="SVGcolorHover"></rect>
+                </svg>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="sidebar">
+        <div class="blank flex flexRows flexNoWrap" id="processCard">
+            <div>
+                <h1 id="processTitle" onclick="displayInSidebar(false)">Process: <span class="underlined" id="processName"></span></h1>
+                <p class="small">Processed in <span class="big underlined">the <span id="processRoom"></span></span> (<a id="processPin" class="underlined"></a>)</p><hr>
+                <details open><summary><b class="underlined">Inputs</b></summary><hr class="soft">
+                    <div id="processInputs"></div></details><hr>
+                <details open><summary><b class="underlined">Outputs</b></summary><hr class="soft">
+                    <div id="processOutputs"></div></details><hr class="end">
+                <p id="processDesc"></p>
+            </div>
+            <div class="flexBottom">
+                <button id="processButton" class="all" onclick="">Process [<span id="processTime"></span>m, <span id="processPower"></span>J]</button>
+            </div>
+        </div>
+
+        <div class="blank" id="resourceCard">
+            <h1 id="resourceTitle" onclick="displayInSidebar(false)">Resource: <span class="underlined" id="resourceName"></span></h1>
+            <p class="small" id="resourceFormula"></p><hr>
+            <p><span id="resourceAmount"></span><span class="small" id="resourceUnit"></span> <span id="resourceStorageName" class="underlined"></span><span class="small"> in Storage</span></p><hr>
+            <img id="resourceImage" class="center" src="" alt="" title=""><hr>
+            <p id="resourceDesc"></p>
+        </div>
+
+        <div class="blank" id="enemyCard">
+            <h1 id="enemyTitle" onclick="displayInSidebar(false)">Enemy: <span class="underlined" id="enemyName"></span></h1>
+            <p><span id="enemyType" class="small"></span> #<span class="big" id="enemyID"></span></p><hr>
+            <p><span class="small">This <span id="enemyNameDist" class="underlined big"></span> is <span id="enemyDistance" class="big"></span>m away.</span>
+                <span class="small" id="enemyViewDistance"></span><span id='enemyHoursActive'></span></p><hr>
+            <img id="enemyImage" class="center" src="" alt="" title=""><hr>
+            <p><span class="small">Health:</span> <span id="enemyHealth"></span><span class="small">/</span><span id="enemyMaxHealth"></span><br>
+                <span class="small">Minee Slowdown Factor:</span> <span id="enemyMSF"></span><span class="small">%</span></p><hr>
+            <p id="enemyDesc"></p>
+        </div>
+
+        <div class="blank flex flexRows flexNoWrap" id="drillCard">
+            <div>
+                <h1 id="drillTitle" class="underlined">Drill</h1>
+                <p class="small">Drill at <span class="big">[<span id="drillPositionX"></span>, <span id="drillPositionY"></span>]</span></p><hr>
+                <p class="small">
+                    Type: <span class="big" id="drillType"></span> (Name: <a class="underlined" id="drillName" onclick="Drills.changeName()"></a>)<br>
+                    Current Depth: <span class="big" id="drillDepth"></span>m<br><br>
+                    Status: <span id="drillStatus" class="big"></span>
+                    <!-- Durability: <span class="big" id="drillDurabilityLeft"></span>/<span class="big" id="drillDurabilityMax"></span> -->
+                </p><hr>
+                <div id="drillProcess">
+                    <details open><summary><b class="underlined" id="drillProcessTitle">Upgrade Materials</b></summary><div id="drillProcessInputs"></div></details>
+                </div><hr>
+            </div>
+            <div class="flex flexBottom" id="drillButtonsContainer">
+                <button id="drillActionButton" class="all" onclick=""></button>
+                <button id="drillProcessButton" class="all" onclick="">Upgrade Drill [<span id="drillProcessTime"></span>m]</button>
+            </div>
+        </div>
+
+        <div class="blank flex flexRows flexNoWrap" id="weaponCard">
+            <div>
+                <h1 id="weaponTitle" onclick="displayInSidebar(false); Zone.hideRange()">Weapon: <span id="weaponName" class="underlined"></span></h1><hr>
+                <p class="small">Shot type: <b id="weaponShotTypeChosen" class="underlined big"></b><br>
+                    Range: <span id="weaponShotTypeRange" class="big"></span>m<br>
+                    Damage: <span id="weaponShotTypeDamage" class="big"></span> per shot<br>
+                    Enemy Minee Slowdown Factor Multiplier: <span id="weaponShotTypeSlowdownMultiplier" class="big"></span>
+                </p><hr>
+                <div id="weaponShotTypeSelect" class="flex recipeFlex"></div><hr>
+                <div id="weaponBullets" class="blank">
+                    <details open><summary><b class="underlined">Materials used per shot</b></summary><hr class="soft"><div id="weaponBulletsInputs"></div></details><hr>
+                </div>
+                <p id="weaponDesc" class="small"></p>
+            </div>
+            <div class="flex flexBottom">
+                <button id="weaponFireButton" class="all" onclick="">Fire <span id="weaponNameUsage"></span> on target [<span id="weaponShotTypeEnergyUsage"></span>J]</button>
+            </div>
+        </div>
+
+        <div class="blank" id="planetCard">
+            <h1 id="planetName" onclick="displayInSidebar(false)"></h1>
+            <p class="small">Part of the <span class="big">PF68b76102</span> planetary system.</p><hr>
+            <div id="techTime">
+                <p class="small">Technical time: <span class="big" id="planetTime"></span></p>
+                <hr>
+            </div>
+            <p class="small" id="planetDescription"></p>
+        </div>
+
+        <div class="blank flex flexRows flexNoWrap" id="researchCard">
+            <div>
+                <h1 onclick="displayInSidebar(false)">Research: <span id="researchName" class="underlined"></span></h1>
+                <p class="small">Research Tile at <span class="big">[<span id="researchPositionX"></span>, <span id="researchPositionY"></span>]</span></p><hr>
+                <p class="small">Level: <span class="big" id="researchLevelAmount"></span></p><hr>
+                <div id="researchProcess">
+                    <details open><summary><b class="underlined" id="researchProcessTitle">Upgrade Materials</b></summary><hr class="soft"><div id="researchProcessInputs"></div></details><hr>
+                </div>
+                <p class="small" id="researchDescription"></p>
+            </div>
+            <div class="flexBottom">
+                <button id="researchProcessButton" class="all" onclick="Research.upgradeResearch()">Upgrade [<span id="researchTime"></span>m, <span id="researchPower"></span>J]</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="console">
+        <div>
+            <p id="consoleText"></p>
+            <hr class="beginning">
+            <p class="end">
+                <a id="clearConsole" class="underlined" onclick="Messages.clear()">Clear</a>
+                <a id="copyConsole" class="underlined" onclick="Messages.copy()">Copy</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+</main>
+
+</body>
+</html>

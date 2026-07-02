@@ -1,0 +1,231 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg"
+    width="496" height="416" viewBox="8 48 496 416">
+    <style>
+        svg {
+            --background: #000000;
+            --border: #808080;
+            --dark: #505050;
+            --blackSelect: #303030;
+            --hover: #c0c0c0;
+            --text: #f0f0f0;
+
+            --accentLight: #e6af6a;
+            --accent: #cd9957;
+            --accentDark: #9c6d32;
+            --warning: #af0f0f;
+            --trans: #80808080;
+
+            --stickyNote: #fbf59a;
+            --stickyNoteDark: #fcec8a;
+
+            margin: 0;
+
+            paint-order: stroke;
+        }
+
+        .day {
+            fill: var(--text);
+        }
+
+        .week {
+            fill: var(--blackSelect);
+        }
+
+        .textBack {
+            fill: var(--blackSelect);
+        }
+
+        text {
+            fill: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            text-anchor: middle;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        text.small {
+            fill: var(--border);
+            text-anchor: start;
+            font-size: 6px;
+            font-weight: 600;
+        }
+
+        text.end {
+            text-anchor: end !important;
+        }
+
+        .logo {
+            fill: var(--border);
+            stroke: none;
+        }
+
+        .marking {
+            fill: none;
+            stroke: var(--warning);
+            stroke-width: 3px;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .stickyNote {
+            fill: var(--stickyNote);
+        }
+
+        .stickyNoteDark {
+            fill: var(--stickyNoteDark);
+        }
+
+        .handWritten {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            fill: var(--dark);
+            font-size: 6px;
+        }
+    </style>
+
+    <defs>
+        <linearGradient id="backgroundGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+            <stop offset="0%" stop-color="var(--background)"></stop>
+            <stop offset="50%" stop-color="var(--blackSelect)"></stop>
+            <stop offset="100%" stop-color="var(--background)"></stop>
+        </linearGradient>
+
+        <g id="stickyNote">
+            <path class="stickyNote" d="M 50 15 A 300 300 0 0 0 53 50 H 3
+                A 300 300 0 0 1 0 15 Z"></path>
+            <rect class="stickyNoteDark" x="0" y="0" width="50" height="16"></rect>
+        </g>
+    </defs>
+
+    <g id="calendarBack">
+        <rect x="8" y="48" width="496" height="416" fill="url(#backgroundGradient)"></rect>
+    </g>
+    <g id="calendarText" transform="translate(152, 64)">
+        <rect x="-144" y="0" width="496" height="32" class="textBack"></rect>
+
+        <text x="16" y="24">R</text>
+        <text x="48" y="24">o</text>
+        <text x="80" y="24">t</text>
+
+        <text x="128" y="24">9</text>
+        <text x="160" y="24">4</text>
+
+        <rect x="-144" y="352" width="496" height="32" class="textBack"></rect>
+
+        <text class="small" x="-128" y="362">Made by Bœk "The paper-things company" [TC#732-481] for Sphere Solutions S.G.C. [SGC#405-283-247]</text>
+        <!-- EP means 'Economic Patent' , S.G.C. means 'Star Group Company' -->
+        <text class="small" x="-128" y="370">The following calendar is intended for use on PF68b76102-Puff-y from E51056378039 to E51067824013 only.</text>
+        <text class="small" x="-128" y="378">Product distributed to every worker of The Dyson Programme in system PF68b76102 working on planet Puff-y.</text>
+
+        <text class="small end" x="312" y="366">Sphere Solutions</text>
+        <text class="small end" x="312" y="374">S.G.C.</text>
+
+        <path transform="translate(320, 360)" class="logo"
+            d="M 0 0 L 16 16 L 12 8 L 16 0 L 0 16 L 4 8 L 0 0
+                L 16 0 L 8 4 L 0 0
+                M 0 16 L 16 16 L 8 12 L 0 16"></path>
+    </g>
+    <g id="properCalendar" transform="translate(24, 112)">
+        <g id="calendarDays1" transform="translate(0, -2)">
+            <text class="small" x="16" y="0">⠂</text>
+            <text class="small" x="48" y="0">⠅</text>
+            <text class="small" x="80" y="0">⠕</text>
+            <text class="small" x="112" y="0">⠗</text>
+            <text class="small" x="144" y="0">⠯</text>
+            <text class="small" x="176" y="0">⠿</text>
+            <text class="small" x="208" y="0">=</text>
+        </g>
+        <g id="startWeek">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+        <g transform="translate(0, 32)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+        <g transform="translate(0, 64)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+        <g transform="translate(0, 96)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+        <g transform="translate(0, 128)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+        <g transform="translate(0, 160)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+        <g transform="translate(0, 192)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+        <g transform="translate(0, 224)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+        <g transform="translate(0, 256)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+
+        <g id="calendarDays2" transform="translate(240, -2)">
+            <text class="small" x="16" y="0">⠂</text>
+            <text class="small" x="48" y="0">⠅</text>
+            <text class="small" x="80" y="0">⠕</text>
+            <text class="small" x="112" y="0">⠗</text>
+            <text class="small" x="144" y="0">⠯</text>
+            <text class="small" x="176" y="0">⠿</text>
+            <text class="small" x="208" y="0">=</text>
+        </g>
+        <g transform="translate(240, 0)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+        <g transform="translate(240, 32)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+        <g transform="translate(240, 64)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+        <g transform="translate(240, 96)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+        <g transform="translate(240, 128)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+        <g transform="translate(240, 160)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+        <g transform="translate(240, 192)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+        <g transform="translate(240, 224)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect><rect x="130" y="2" width="28" height="28" class="day"></rect><rect x="162" y="2" width="28" height="28" class="day"></rect><rect x="194" y="2" width="28" height="28" class="day"></rect>
+        </g>
+        <g id="endWeek" transform="translate(240, 256)">
+            <rect x="0" y="0" width="224" height="32" class="week"></rect>
+            <rect x="2" y="2" width="28" height="28" class="day"></rect><rect x="34" y="2" width="28" height="28" class="day"></rect><rect x="66" y="2" width="28" height="28" class="day"></rect><rect x="98" y="2" width="28" height="28" class="day"></rect>
+        </g>
+    </g>
+    <g id="calendarMarkings" transform="translate(24, 112)">
+        <!-- Most of these have some innacurracies, becauses they were made with a marker (by a ~pretty~ old guy) -->        
+        <path transform="translate(48, 144)" class="marking"
+            d="M 10 9 L 0 -9 L -10 11 M 11 10 Z"></path>
+
+        <g transform="translate(56, 144), rotate(-3)">
+            <use href="#stickyNote"></use>
+            <text class="handWritten" x="26.5" y="25">I'm leaving</text>
+            <text class="handWritten" x="26.5" y="33">on the 29th!</text>
+        </g>
+    </g>
+</svg>

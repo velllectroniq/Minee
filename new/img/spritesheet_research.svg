@@ -1,0 +1,25 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="1024" height="128">
+<defs>
+
+
+
+</defs>
+
+
+
+
+
+<!-- spritesheet of the game's research, each one is 128px by 128px, all of them are in a line -->
+
+
+<!-- tech tree -->
+<g transform="translate(0, 0)">
+    <circle fill="#404040" r="24" cx="32" cy="96"></circle>
+    <circle fill="#404040" r="24" cx="48" cy="32"></circle>
+    <circle fill="#404040" r="24" cx="96" cy="80"></circle>
+    <line stroke="#404040" stroke-width="12" x1="32" y1="96" x2="48" y2="32"></line>
+    <line stroke="#404040" stroke-width="12" x1="32" y1="96" x2="96" y2="80"></line>
+</g>
+
+
+</svg>

@@ -1,0 +1,179 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+    <style>
+        svg {
+            --background: #000000;
+            --border: #808080;
+            --dark: #505050;
+            --blackSelect: #303030;
+            --hover: #c0c0c0;
+            --text: #f0f0f0;
+
+            --accentLight: #e6af6a;
+            --accent: #cd9957;
+            --accentDark: #9c6d32;
+            --warning: #af0f0f;
+            --trans: #80808080;
+
+            margin: 0;
+
+            paint-order: stroke;
+        }
+
+        .gray {
+            fill: var(--border);
+        }
+
+        .grayD {
+            fill: var(--dark);
+        }
+
+        .hoverable:hover {
+            fill: var(--blackSelect);
+        }
+    </style>
+
+    <path id="minee" class="gray"
+        d="M 540 12 H 547 V 235 H 597 V 242 H 669
+        L 724 637
+        V 640
+        L 717 654
+        V 857 H 710 V 899 H 720 V 913 H 717 V 915 H 724 V 918 H 714 V 926 H 699 V 918 H 696 V 945
+        H 699 V 952 H 697 V 955 H 695 V 1012 H 689 V 955 H 687 V 952 H 683 V 955 H 681 V 1012 H 675 V 955 H 673 V 952 H 669 V 955 H 667 V 1012 H 661 V 955 H 659 V 952 H 655 V 955 H 653 V 1012 H 647 V 955 H 645 V 952 H 643 V 945 H 646
+        V 926
+        L 628 962
+        H 621 V 967 H 625 V 968 H 632 V 970 H 634 V 980 H 632 V 982 H 530 V 980 H 528 V 970 H 530 V 968 H 537 V 967 H 541
+        V 963 H 533 V 953 H 519 V 961 H 515 V 964 H 522 V 978 H 520 V 980
+
+        h -1 v 2 h -1 v -2 h -2
+        v 2 h -1 v -2 h -3
+        v 2 h -1 v -2 h -2
+        v 2 h -1 v -2 h -3
+        v 2 h -1 v -2 h -2
+        v 2 h -1 v -2 h -3
+        v 2 h -1 v -2 h -2
+        v 2 h -1 v -2 h -3
+        v 2 h -1 v -2 h -2
+        v 2 h -1 v -2 h -3
+        v 2 h -1 v -2 h -2
+        v 2 h -1 v -2 h -3
+        v 2 h -1 v -2 h -2
+        v 2 h -1 v -2 h -3
+        v 2 h -1 v -2
+
+        H 468 V 978 H 466 V 975 H 456 V 934 H 452 V 927 H 449 V 924 H 442 V 922 H 440 V 916 H 301 V 917 H 300 V 915 H 440 V 912 H 442 V 899 H 455 V 906 H 516 V 892 H 533 V 885 H 562
+        L 579 802
+        L 560 800
+        V 798 H 559
+        L 576 716
+        L 596 719
+        L 601 694
+        H 582
+        L 555 640
+        V 637 H 541 V 574 H 526 V 245 H 537 V 235 H 540
+        Z">
+    </path>
+
+    <g id="rooms">
+        <path id="connection" class="grayD hoverable"
+            d="M 540 12 H 547 V 235 H 597 V 242 H 554 V 245 H 537 V 235 H 540 Z">
+            <title>Connection</title>
+        </path>
+
+        <path id="drills" class="grayD hoverable"
+            d="M 646 899 H 696 V 945 H 699 V 952 H 697 V 955 H 695 V 1012 H 689 V 955 H 687 V 952 H 683 V 955 H 681 V 1012 H 675 V 955 H 673 V 952 H 669 V 955 H 667 V 1012 H 661 V 955 H 659 V 952 H 655 V 955 H 653 V 1012 H 647 V 955 H 645 V 952 H 643 V 945 H 646 Z">
+            <title>Drills</title>
+        </path>
+
+        <path id="brush" class="grayD hoverable"
+            d="M 469 950 H 519 V 961 H 515 V 964 H 522 V 978 H 520 V 980
+
+            h -1 v 2 h -1 v -2 h -2
+            v 2 h -1 v -2 h -3
+            v 2 h -1 v -2 h -2
+            v 2 h -1 v -2 h -3
+            v 2 h -1 v -2 h -2
+            v 2 h -1 v -2 h -3
+            v 2 h -1 v -2 h -2
+            v 2 h -1 v -2 h -3
+            v 2 h -1 v -2 h -2
+            v 2 h -1 v -2 h -3
+            v 2 h -1 v -2 h -2
+            v 2 h -1 v -2 h -3
+            v 2 h -1 v -2 h -2
+            v 2 h -1 v -2 h -3
+            v 2 h -1 v -2
+
+            H 468 V 978 H 466 V 964 H 473 V 961 H 469 Z">
+            <title>Brush</title>
+        </path>
+
+        <!-- <path id="resourceIntake" class="grayD hoverable"
+            d="M 442 899 H 455 V 906 H 449 V 924 H 442 V 922 H 440 V 916 H 301 V 917 H 300 V 915 H 440 V 912 H 442 Z">
+            <title>Resource Intake</title>
+        </path> -->
+
+        <path id="resourceStorage" class="grayD hoverable"
+            d="M 526 245 H 554 V 242 H 669
+            L 724 637
+            V 640
+            L 698 693
+            L 697 694
+            H 582
+            L 581 693
+            L 555 641
+            V 637 H 541 V 574 H 526 Z">
+            <title>Resource Storage</title>
+        </path>
+
+        <path id="resourceOutput" class="grayD hoverable"
+            d="M 673 272 H 680 V 270 H 694
+            L 708 378
+            V 381 H 701 V 383 H 688 Z">
+            <title>Resource Output</title>
+        </path>
+
+        <path id="position" class="grayD hoverable"
+            d="M 544 955 H 618 V 963 H 621 V 967 H 625 V 968 H 632
+            l 2 2
+            V 980 l -2 2
+            H 530 l -2 -2
+            V 970 l 2 -2
+            H 537 V 967 H 541 V 963 H 544 Z">
+            <title>Tracks</title>
+        </path>
+
+        <path id="weapons" class="grayD hoverable"
+            d="M 717 654 V 857 H 664 V 768 H 629 V 694 H 697
+            L 698 693 Z">
+            <title>Weapons</title>
+        </path>
+
+        <path id="research" class="grayD hoverable"
+            d="M 533 885 H 562 V 906 H 516 V 892 H 533 Z">
+            <title>Research</title>
+        </path>
+
+        <path id="farm" class="grayD hoverable"
+            d="M 576 716 L 596 719 L 579 802 L 560 800 L 559 798 Z">
+            <title>Farm</title>
+        </path>
+
+        <path id="generator" class="grayD hoverable"
+            d="M 533 934 H 604 V 955 H 544 V 963 H 533 Z">
+            <title>Generator</title>
+        </path>
+
+        <path id="radar" class="grayD hoverable"
+            d="M 456 934 H 477 V 950 H 469 V 961 H 473 V 964 H 466 V 975 H 456 Z">
+            <title>Radar</title>
+        </path>
+
+        <path id="house" class="grayD hoverable"
+            d="M 696 899 H 720 V 913 H 717 V 915 H 724 V 918 H 714 V 926 H 699 V 918 H 696 Z">
+            <title>House</title>
+        </path>
+
+    </g>
+
+
+</svg>
